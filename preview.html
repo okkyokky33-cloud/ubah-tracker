@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' https://www.gstatic.com 'sha256-Yq3yHeS+Wxh8nlPGkpz/8CujGaA9gjmCudMLkt+CmbM='; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' https://www.gstatic.com 'sha256-lC+X02NIFa5FVGDgfZ8RTY+cLVMTqspaIO4WE9dGFac='; object-src 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <!-- Kartu link di WhatsApp/Telegram (19 Nov). Gambar sama untuk semua klien: WhatsApp
@@ -46,6 +46,8 @@ a{color:inherit}
 .banner{padding:12px var(--pad);font-size:13px;line-height:1.55;border-bottom:1px solid var(--hair)}
 .banner.warn{background:#fff8e6;color:#7a5c12}
 .banner.done{background:#eef5f0;color:var(--ok)}
+.banner.dl{background:#fff4e0;color:#6b4a0c;border-left:4px solid #E8A33A}
+.dlend{margin:14px 0 4px;padding:12px 14px;border-radius:10px;background:#fff4e0;color:#6b4a0c;font-size:13.5px;line-height:1.55;border-left:4px solid #E8A33A}
 
 .me{padding:11px var(--pad);font-size:13px;color:var(--mid);border-bottom:1px solid var(--hair)}
 .me b{color:var(--ink);font-weight:600}
@@ -1799,7 +1801,8 @@ function coverPhoto(){
 function coverHtml(){
   var b = doc.brand || {}, logo = safeImg(b.logo), light = b.logoTone === "dark";
   var n = (doc.items || []).length, unit = isSwap() ? "iklan pengganti" : isAds() ? "materi iklan" : "konten";
-  var until = doc.expiresAtMs && isOpen() ? "berlaku s/d " + fmtShort(new Date(doc.expiresAtMs).toISOString()) : "";
+  // "berlaku s/d" diganti info jadwal tayang + batas tanggapan (3 Des), lihat dlInfo().
+  var until = "";
   // Warna brand terang (kuning, pink muda): tulisan di sampul dibuat gelap oleh
   // applyBrand, logo UBAH yang putih ikut digelapkan.
   var col = /^#[0-9A-Fa-f]{6}$/.test(b.color || "") ? b.color : BRAND_FALLBACK, L = lum(hexRgb(col));
@@ -1857,6 +1860,38 @@ function swapCoverHtml(logos, title, until, light, dk){
     '<div class="per"><b>' + changed + ' diganti</b> · ' + kept + ' tetap jalan' + (until ? ' · ' + esc(until) : '') + '</div></div></div>';
 }
 
+/* Batas tanggapan (3 Des): klien diberi tahu kapan konten/iklan dijadwalkan tayang dan
+   sampai kapan perlu menanggapi. Konten: 1 hari kerja sebelum tayang. Iklan: 2 hari kerja
+   sebelum mulai tayang. Sabtu/Minggu dilewati. */
+var HARI = ["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+function hariTgl(iso){ var p = dparts(iso); if(!p) return ""; var d = new Date(p[0], p[1] - 1, p[2]); return HARI[d.getDay()] + ", " + fmtDate(iso); }
+function minusWorkdays(iso, n){
+  var p = dparts(iso); if(!p) return "";
+  var d = new Date(p[0], p[1] - 1, p[2]);
+  while(n > 0){ d.setDate(d.getDate() - 1); if(d.getDay() !== 0 && d.getDay() !== 6) n--; }
+  return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+}
+function dlInfo(items){
+  if(!isOpen()) return null;
+  var pending = items.filter(function(it){ return stateOf(it) !== "approved"; });
+  if(!pending.length) return null;
+  var today = todayIso(), post = "", more = 0;
+  if(isAds()) post = String((doc.campaign || {}).startDate || "").slice(0, 10);
+  else pending.forEach(function(it){ var d = String(it.postingDate || "").slice(0, 10); if(d && d >= today && (!post || d < post)) post = d; });
+  if(!post || !dparts(post) || post < today) return null;
+  if(!isAds()) more = pending.filter(function(it){ var d = String(it.postingDate || "").slice(0, 10); return d && d > post; }).length;
+  var dl = minusWorkdays(post, isAds() ? 2 : 1);
+  return { post: post, dl: dl, late: dl < today, more: more };
+}
+function dlText(items){
+  var x = dlInfo(items); if(!x) return "";
+  var what = isAds() ? "Iklan dijadwalkan mulai tayang" : (x.more ? "Konten pertama dijadwalkan tayang" : "Konten ini dijadwalkan tayang");
+  return '<b>' + what + ' ' + esc(hariTgl(x.post)) + '.</b> ' +
+    (x.late ? 'Mohon tanggapi secepatnya, hari ini kalau bisa, supaya tetap tayang sesuai jadwal.'
+            : 'Mohon tanggapi paling lambat <b>' + esc(hariTgl(x.dl)) + '</b> supaya bisa tayang sesuai jadwal.') +
+    (x.more ? ' Konten lain menyusul sesuai tanggal di masing-masing konten.' : '');
+}
+
 function headC(items){
   var n = items.length, approved = 0, fresh = [];
   items.forEach(function(it){
@@ -1881,6 +1916,8 @@ function headC(items){
       '<span class="n"><b>' + approved + ' dari ' + n + '</b> disetujui</span>' +
       (n > 1 ? '<button class="jump" data-a="jump">Lompat ▾</button>' : '') + '</div></div>';
   }
+  var dlt = dlText(items);
+  if(dlt) h += '<div class="banner dl">' + dlt + '</div>';
   if(isOpen() && myName){
     h += '<div class="me2">Menanggapi sebagai <b>' + esc(myName) + '</b><button data-a="rename">ganti</button></div>';
   }
@@ -2575,7 +2612,7 @@ function proofHtml(){
   var all = proofItems(), live = all.filter(proofLive).length;
   var h = '<div id="p_head">' + coverHtml() + pdfBtn();
   if(isArchived()) h += '<div class="banner warn">Halaman ini sudah ditutup oleh tim UBAH. Hubungi tim UBAH kalau butuh link terbaru.</div>';
-  else if(isExpired()) h += '<div class="banner warn">Masa berlaku halaman ini sudah habis. Isinya masih bisa dibaca.</div>';
+  // Bukti tayang hanya informasi: tidak ada lagi keterangan masa berlaku (3 Des).
   h += '</div><div class="camp"><div class="ct">Ringkasan</div><div class="cg">' +
     '<div><span>Sedang tayang</span><b>' + live + ' iklan</b></div>' +
     '<div><span>Campaign</span><b>' + doc.groups.length + '</b></div></div>' +
@@ -2583,7 +2620,6 @@ function proofHtml(){
     'Hasil iklan (jangkauan, chat, pembelian) dikirim terpisah di Laporan Ads.</div></div>';
   doc.groups.forEach(function(g){ h += proofGroupHtml(g); });
   h += '<div class="end"><div class="fine">Halaman ini dibuat UBAH Digital untuk ' + esc(doc.client || "") +
-    (doc.expiresAtMs && isOpen() ? ' dan berlaku sampai ' + esc(fmtDate(new Date(doc.expiresAtMs).toISOString())) : '') +
     '. Ada pertanyaan soal iklan ini? Balas langsung ke PIC UBAH Anda.</div></div>';
   return h;
 }
@@ -2862,8 +2898,9 @@ function endHtml(items){
   if(isOpen() && !isAds()){
     h += '<p>Yang sudah disetujui langsung kami jadwalkan. Kalau masih ada yang perlu diubah, tulis di bawah kontennya dan versi barunya akan muncul di halaman ini juga, lewat link yang sama.</p>';
   }
+  var dlt = dlText(items);
+  if(dlt) h += '<div class="dlend">' + dlt + '</div>';
   h += '<div class="fine">Halaman ini dibuat UBAH Digital untuk ' + esc(doc.client || "") +
-    (doc.expiresAtMs && isOpen() ? ' dan berlaku sampai ' + esc(fmtDate(new Date(doc.expiresAtMs).toISOString())) : '') +
     '. Semua tanggapan tercatat dan langsung sampai ke tim.<span class="noprint"><br><br>' +
     'Kalau dibuka dari iPhone, matikan mode True Tone supaya warna gambar terlihat sebagaimana aslinya.</span></div></div>';
   return h;
