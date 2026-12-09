@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' https://www.gstatic.com 'sha256-lC+X02NIFa5FVGDgfZ8RTY+cLVMTqspaIO4WE9dGFac='; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' https://www.gstatic.com 'sha256-OAtLhkKOW2Ucrd12Gy87Js5Wrxpb76/y2gk5dcRexzc='; object-src 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <!-- Kartu link di WhatsApp/Telegram (19 Nov). Gambar sama untuk semua klien: WhatsApp
@@ -688,6 +688,41 @@ a{color:inherit}
 .sugbox .bb button{flex:1;border-radius:10px;padding:10px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
 .sugbox .bb .y{background:var(--brand);color:#fff;border:0}
 .sugbox .bb .n{background:#fff;border:1px solid var(--hair);color:var(--ink)}
+/* ---- ads swap (9 Des): kalimat pembuka, Sebelum → Sesudah ---- */
+.wrap.cm.ads .sw-intro{margin:12px 12px 4px;background:#fff;border-radius:16px;padding:14px 16px;border-left:4px solid var(--c)}
+.wrap.cm.ads .sw-intro .si-k{font-size:11px;letter-spacing:1px;font-weight:700;text-transform:uppercase;color:var(--soft);margin-bottom:4px}
+.wrap.cm.ads .sw-intro p{margin:0;font-size:14.5px;line-height:1.5;color:var(--ink)}
+.wrap.cm.ads .sw-intro .sumnote{margin-top:10px}
+.wrap.cm.ads .sw-pair{display:flex;gap:10px;align-items:flex-start;padding:14px 14px 4px;position:relative}
+.wrap.cm.ads .sw-pair .sp{flex:1;min-width:0}
+.wrap.cm.ads .sp-lb{font-size:10px;letter-spacing:.8px;font-weight:700;text-transform:uppercase;margin-bottom:5px}
+.wrap.cm.ads .sp.o .sp-lb{color:#a24a14}.wrap.cm.ads .sp.n .sp-lb{color:#1f7a4d}
+.wrap.cm.ads .sp-m{display:block;position:relative;width:100%;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#ece8ea;border:2px solid transparent;padding:0;cursor:default}
+.wrap.cm.ads button.sp-m{cursor:pointer;font:inherit}
+.wrap.cm.ads .sp.o .sp-m{border-color:#f1cdb5}.wrap.cm.ads .sp.n .sp-m{border-color:#bfe3cd}
+.wrap.cm.ads .sp.o .sp-m img{filter:grayscale(.35)}
+.wrap.cm.ads .sp-m img,.wrap.cm.ads .sp-m iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.wrap.cm.ads .sp-ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#8c8785}
+.wrap.cm.ads .sp-tag{position:absolute;top:6px;right:6px;font-style:normal;font-size:10px;font-weight:700;background:#fbf0d9;color:#8a6410;border-radius:99px;padding:2px 7px}
+.wrap.cm.ads .sp-pl{position:absolute;inset:auto 0 0 0;padding:16px 6px 6px;background:linear-gradient(transparent,rgba(0,0,0,.55));color:#fff;text-align:left}
+.wrap.cm.ads .sp-pl b{display:inline-block;width:0;height:0;border-left:9px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent;margin-right:5px;vertical-align:-1px}
+.wrap.cm.ads .sp-pl em{font-style:normal;font-size:10.5px;font-weight:600}
+.wrap.cm.ads .sp-nm{display:block;font-size:13px;font-weight:650;line-height:1.3;margin-top:6px}
+.wrap.cm.ads .sp.o .sp-nm{color:var(--mid);text-decoration:line-through;text-decoration-color:#c9b3bd}
+.wrap.cm.ads .sp-mt{display:block;font-size:11.5px;color:var(--mid);margin-top:2px}
+.wrap.cm.ads .sp .sw-cat{margin-top:5px;font-size:10.5px;padding:2px 7px}
+.wrap.cm.ads .sp-tx{font-size:11.5px;color:#6b3a17;margin:4px 0 0;line-height:1.4}
+.wrap.cm.ads .sp-arr{position:absolute;left:50%;top:calc(14px + 18px + 40%);transform:translateX(-50%);width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;z-index:2}
+.wrap.cm.ads .sw-th.vt0{position:relative;overflow:hidden}
+.wrap.cm.ads .sw-th.vt0 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wrap.cm.ads .sw-th.vt0 i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:9.5px;font-weight:700;color:#8c8785;z-index:0}
+.wrap.cm.ads .sw-th.vt0 img{z-index:1}
+.wrap.cm.ads .sw-kset{font-size:12px;font-weight:650;color:var(--mid);margin:4px 16px 6px}
+.wrap.cm.ads .sw-next{margin-top:8px;font-size:12.5px;line-height:1.45;color:#245c36;background:#e9f6ed;border-radius:10px;padding:8px 11px}
+.wrap.cm.ads .sw-next.dn{margin:0 14px 12px}
+.wrap.cm.ads .sw-next.c{color:#5a400a;background:#fbf6ee;margin:0 0 8px}
+.wrap.cm.ads .sw-per{font-weight:500;letter-spacing:0;text-transform:none;font-size:11px}
+.wrap.cm.ads .sw-me{padding:0 0 10px}
 /* ---- ads swap (21 Nov) ---- */
 .wrap.cm.ads .sw-th.ph{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:9.5px;font-weight:700;color:#8c8785;letter-spacing:.3px}
 .wrap.cm.ads .sw-down{background:#fdf3ec;padding:10px 14px;border-bottom:1px solid var(--hair)}
@@ -1449,15 +1484,17 @@ function render(force){
     var h = '<div id="p_head"></div>';
     if(isAds()){
       // Iklan disusun per target (ad set), satu kartu per iklan, sama seperti preview konten.
-      h += '<div id="p_camp"></div>';
+      // Ads Swap (9 Des): kalimat pembuka dulu, lalu pengganti satu per satu; Ringkasan dan
+      // iklan yang tetap jalan di bawah, supaya yang perlu diputuskan klien langsung terlihat.
+      h += isSwap() ? '<div id="p_intro"></div>' : '<div id="p_camp"></div>';
       (isSwap() ? swapGroups() : groups).forEach(function(g){
         h += '<div class="tgt" id="gf_' + esc(g.id) + '"></div>';
-        if(isSwap()) h += '<div id="kp_' + esc(g.id) + '"></div>';
         g.items.forEach(function(it){
           if(isSwap()) h += '<div class="swold" id="so_' + esc(it.id) + '"></div>';
           h += cardShellC(it);
         });
       });
+      if(isSwap()) h += '<div id="p_camp"></div><div id="p_keep"></div>';
     } else {
       items.forEach(function(it){ h += cardShellC(it); });
     }
@@ -1472,9 +1509,9 @@ function render(force){
     setPart("p_camp", isSwap() ? swapSummary() : campaignC(doc.campaign || {}));
     var gl = isSwap() ? swapGroups() : groups;
     gl.forEach(function(g, gi){
-      setPart("gf_" + g.id, targetHtml(g, gi, gl.length));
-      if(isSwap()) setPart("kp_" + g.id, keptHtml(g));
+      setPart("gf_" + g.id, isSwap() && (!g.set || !g.items.length) ? "" : targetHtml(g, gi, gl.length));
     });
+    if(isSwap()){ setPart("p_intro", swapIntroHtml(items)); setPart("p_keep", keptAllHtml(gl)); }
   }
   items.forEach(function(it){
     if(isAds()){
@@ -1893,10 +1930,11 @@ function dlText(items){
 }
 
 function headC(items){
-  var n = items.length, approved = 0, fresh = [];
+  var n = items.length, approved = 0, fresh = [], commented = 0;
   items.forEach(function(it){
     var s = stateOf(it);
     if(s === "approved") approved++;
+    if(s === "sent") commented++;
     if(s === "new") fresh.push(it);
   });
   var h = coverHtml() + pdfBtn();
@@ -1913,12 +1951,12 @@ function headC(items){
   if(isOpen()){
     var pct = n ? Math.round(approved / n * 100) : 0;
     h += '<div class="pbar"><div class="pin"><div class="trk"><i style="width:' + pct + '%"></i></div>' +
-      '<span class="n"><b>' + approved + ' dari ' + n + '</b> disetujui</span>' +
+      '<span class="n"><b>' + approved + ' dari ' + n + '</b> disetujui' + (isSwap() && commented ? ' · ' + commented + ' dikomentari' : '') + '</span>' +
       (n > 1 ? '<button class="jump" data-a="jump">Lompat ▾</button>' : '') + '</div></div>';
   }
   var dlt = dlText(items);
   if(dlt) h += '<div class="banner dl">' + dlt + '</div>';
-  if(isOpen() && myName){
+  if(isOpen() && myName && !isSwap()){
     h += '<div class="me2">Menanggapi sebagai <b>' + esc(myName) + '</b><button data-a="rename">ganti</button></div>';
   }
   if(isOpen() && fresh.length){
@@ -2066,9 +2104,11 @@ function talkC(it){
     if(it.processedAt) h += 'Sudah diproses tim untuk ' + (isAds() ? "ditayangkan." : "dijadwalkan.");
     else if(isOpen()) h += '<button data-a="cancel" data-id="' + id + '">Batalkan persetujuan</button>';
     h += ' <button data-a="fold" data-id="' + id + '">Tutup</button></div>';
+    if(isSwap() && !it.processedAt) h += '<div class="sw-next">Iklan pengganti mulai tayang setelah semua pengganti disetujui. Tim kami kabari lewat WhatsApp.</div>';
     return h;
   }
   if(!isOpen()) return h;
+  if(isSwap() && open.length) h += '<div class="sw-next c">Komentar terkirim ke tim. Versi perbaikannya kami kirim di link ini.</div>';
 
   var sc = slideCount(it), sel = slideOn[it.id] || 0;
   var wantSay = saying[it.id] || (drafts[it.id] || "").trim() || open.length;
@@ -2107,7 +2147,8 @@ function doneC(it){
     '<div class="x"><b>' + esc(nameOf(it, indexOf(it))) + '</b><span>✓ Disetujui ' + esc(ap.picName || "") +
     ' · ' + esc(fmtShort(ap.at)) + '</span></div><span class="ac">' +
     '<button data-a="unfold" data-id="' + id + '">Lihat</button>' +
-    (!it.processedAt && isOpen() ? '<button data-a="cancel" data-id="' + id + '">Batalkan</button>' : '') + '</span></div>';
+    (!it.processedAt && isOpen() ? '<button data-a="cancel" data-id="' + id + '">Batalkan</button>' : '') + '</span></div>' +
+    (isSwap() && !it.processedAt ? '<div class="sw-next dn">Iklan pengganti mulai tayang setelah semua pengganti disetujui. Tim kami kabari lewat WhatsApp.</div>' : '');
 }
 
 function showJump(){
@@ -2229,6 +2270,7 @@ function campaignHtml(c){
 function fmtMetric(r){
   var unit = r.unit || "hasil", out = [];
   if(Number(r.result) > 0) out.push(Math.round(r.result).toLocaleString("id-ID") + " " + unit);
+  else if(r.hasResult) return "belum ada hasil";
   if(Number(r.cpr) > 0) out.push(rupiah(r.cpr) + "/" + unit);
   return out.join(" · ");
 }
@@ -2251,8 +2293,9 @@ function swapGroups(){
   return out;
 }
 function oldThumb(r){
-  var img = (images[r.imagesDoc] || [])[0];
+  var img = (images[r.imagesDoc] || [])[0], vid = safeId(r.videoId);
   if(img) return '<img class="sw-th" src="' + esc(img) + '" alt="">';
+  if(vid) return '<span class="sw-th vt0"><img src="https://drive.google.com/thumbnail?id=' + vid + '&sz=w240" alt="" data-fb="" data-fbimg="1"><i>Video</i></span>';
   // Iklan lama tanpa gambar: tampilkan formatnya supaya kotaknya tidak kosong.
   var f = /video/i.test(r.format || "") ? "Video" : /katalog/i.test(r.format || "") ? "Katalog" : "Iklan";
   return '<i class="sw-th ph">' + esc(f) + '</i>';
@@ -2280,13 +2323,69 @@ function keptHtml(g){
 }
 var PLAN_TXT = { boost: "Diganti dengan postingan Instagram", "new": "Diganti dengan iklan baru",
   version: "Diganti dengan versi baru", client: "Diganti dengan materi dari Anda" };
+// Gambar besar untuk pasangan Sebelum → Sesudah (9 Des). Urutan: gambar yang diunggah,
+// lalu gambar dari video Drive, lalu kotak keterangan. Video bisa diputar di tempat.
+function pairMedia(key, imgs, vidId, fallback, tag){
+  var img = (imgs || [])[0], vid = safeId(vidId);
+  if(vid && playing[key]) return '<div class="sp-m"><iframe src="https://drive.google.com/file/d/' + vid + '/preview" allow="autoplay" allowfullscreen></iframe></div>';
+  var pic = img ? '<img src="' + esc(img) + '" alt="">'
+    : vid ? '<img src="https://drive.google.com/thumbnail?id=' + vid + '&sz=w480" alt="" data-fb="" data-fbimg="1">' : '';
+  var inner = '<span class="sp-ph">' + esc(fallback) + '</span>' + pic + (tag ? '<i class="sp-tag">' + esc(tag) + '</i>' : '');
+  if(vid) return '<button class="sp-m" data-a="play" data-id="' + esc(key) + '" aria-label="Putar video">' + inner +
+    '<span class="sp-pl"><b></b><em>Ketuk untuk memutar</em></span></button>';
+  return '<div class="sp-m">' + inner + '</div>';
+}
 function oldHtml(it){
   var r = it.replaces ? rowById(it.replaces) : null;
   if(!r) return '<div class="sw-arr add">+ Iklan tambahan</div>';
-  var m = fmtMetric(r);
-  return '<div class="sw-old">' + oldThumb(r) + '<div class="x"><div class="sw-lb">Diganti</div><b>' + esc(r.label || "Iklan lama") + '</b>' +
-    (m ? '<span>' + esc(m) + '</span>' : '') + '</div></div>' + whyDown(r, true) +
-    '<div class="sw-arr"><span class="dn">↓</span><span class="rt">→</span> ' + esc(PLAN_TXT[r.plan] || "Diganti dengan") + '</div>';
+  var m = fmtMetric(r), cat = String(r.reasonCat || "").trim(), tx = String(r.reasonText || "").trim();
+  if(!cat && !tx) tx = String(r.reason || "").trim();
+  var fmt = /video/i.test(r.format || "") || safeId(r.videoId) ? "Video" : /katalog/i.test(r.format || "") ? "Katalog" : "Iklan";
+  var boost = it.adSource === "boost";
+  return '<div class="sw-pair">' +
+    '<div class="sp o"><div class="sp-lb">Iklan sekarang · diturunkan</div>' +
+      pairMedia("old_" + r.id, images[r.imagesDoc], r.videoId, fmt, "") +
+      '<b class="sp-nm">' + esc(r.label || "Iklan lama") + '</b>' + (m ? '<span class="sp-mt">' + esc(m) + '</span>' : '') +
+      (cat ? '<span class="sw-cat">' + esc(cat) + '</span>' : '') + (tx ? '<p class="sp-tx">' + esc(tx) + '</p>' : '') + '</div>' +
+    '<span class="sp-arr" aria-hidden="true">→</span>' +
+    '<div class="sp n"><div class="sp-lb">Pengganti</div>' +
+      pairMedia("new_" + it.id, images[it.imagesDoc], boost ? "" : it.videoId, boost ? "Postingan IG" : "Iklan", boost ? "Postingan IG" : "") +
+      '<b class="sp-nm">' + esc(nameOf(it, indexOf(it))) + '</b><span class="sp-mt">Lihat tampilan lengkapnya di bawah ↓</span></div>' +
+    '</div>' +
+    '<div class="sw-arr"><span class="dn">↓</span> ' + esc(PLAN_TXT[r.plan] || "Diganti dengan") + '</div>';
+}
+// Kalimat pembuka (9 Des): apa yang diminta dari klien, dengan istilah yang sama seperti
+// di halaman. Kesimpulan yang ditulis tim tetap dipakai kalau ada.
+function swapIntroHtml(items){
+  var n = items.length; if(!n) return "";
+  var sum = String(doc.swap.summary || "").trim(), allOk = items.every(function(it){ return !!approvalOf(it); });
+  var reasons = {}, plans = {};
+  items.forEach(function(it){ var r = it.replaces ? rowById(it.replaces) : null;
+    if(r && r.reasonCat) reasons[String(r.reasonCat).trim().toLowerCase()] = 1;
+    plans[it.adSource === "boost" ? "boost" : (r && r.plan) || "new"] = 1; });
+  var rs = Object.keys(reasons), ps = Object.keys(plans);
+  var what = { boost: "postingan Instagram", "new": "iklan baru", version: "versi baru", client: "materi dari Anda" };
+  var lead;
+  if(sum) lead = esc(sum);
+  else if(n === 1) lead = 'Ada 1 iklan yang kami turunkan' + (rs.length === 1 ? ' karena ' + esc(rs[0]) : '') +
+    '. Penggantinya ' + esc(what[ps[0]] || "iklan baru") + ' di bawah.';
+  else lead = 'Ada ' + n + ' iklan yang kami turunkan. Mohon cek penggantinya satu per satu di bawah.';
+  var ask = allOk ? 'Semua pengganti sudah disetujui. Iklan pengganti mulai tayang; tim kami kabari lewat WhatsApp.'
+    : !isOpen() ? '' : (n === 1 ? 'Mohon tekan <b>Setujui</b> atau beri <b>Komentar</b>.' : 'Tekan <b>Setujui</b> atau beri <b>Komentar</b> di masing-masing pengganti.');
+  var h = '<div class="sw-intro"><div class="si-k">Yang perlu Anda cek</div><p>' + lead + (ask ? ' ' + ask : '') +
+    ' Budget tetap sesuai kesepakatan.</p>';
+  if(doc.lastRevisedAt && String(doc.adsRevNote || "").trim()){
+    h += '<div class="sumnote"><em>Yang diubah, ' + esc(fmtShort(doc.lastRevisedAt)) + '</em>' + esc(doc.adsRevNote) + '</div>';
+  }
+  return h + '</div>';
+}
+// Iklan yang tetap jalan, semua target, di bawah pengganti.
+function keptAllHtml(gl){
+  var parts = gl.map(function(g){ return { g: g, h: keptHtml(g) }; }).filter(function(x){ return x.h; });
+  if(!parts.length) return "";
+  var multi = parts.filter(function(x){ return x.g.set; }).length > 1;
+  return '<div class="tgt"><div class="tl">Iklan lainnya</div></div>' + parts.map(function(x){
+    return (multi && x.g.set ? '<div class="sw-kset">' + esc(x.g.set.name || "") + '</div>' : '') + x.h; }).join("");
 }
 function swapSummary(){
   var rows = swapRows(), kept = rows.filter(function(r){ return r.keep; }).length, n = rows.length - kept;
@@ -2295,20 +2394,15 @@ function swapSummary(){
     if(Number(r.cpr) > 0) cost += Number(r.result) * Number(r.cpr); else allCost = false; } });
   var u = Object.keys(units);
   var sum = String(doc.swap.summary || "").trim(), per = String(doc.swap.periodLabel || "").trim();
-  var h = '<div class="camp">' + (sum ? '<div class="sw-sum">' + esc(sum) + (per ? '<small>Data ' + esc(/^per\b/i.test(per) ? per : "periode " + per) + '</small>' : '') + '</div>' : '') +
-    '<div class="ct">Ringkasan</div><div class="cg">' +
+  var h = '<div class="camp">' +
+    '<div class="ct">Ringkasan' + (per ? ' <small class="sw-per">· data ' + esc(/^per\b/i.test(per) ? per : "periode " + per) + '</small>' : '') + '</div><div class="cg">' +
     '<div><span>Tetap jalan</span><b>' + kept + ' iklan</b></div><div><span>Diganti</span><b>' + n + ' iklan</b></div>';
   if(total && u.length === 1){
     h += '<div class="big"><span>Hasil' + (doc.swap.periodLabel ? ' ' + esc(doc.swap.periodLabel) : ' periode lalu') + '</span><b>' +
       Math.round(total).toLocaleString("id-ID") + ' ' + esc(u[0]) + '</b>' +
       (allCost && cost ? '<small>rata-rata ' + rupiah(cost / total) + ' per ' + esc(u[0]) + '</small>' : '') + '</div>';
   }
-  h += '</div>';
-  if(doc.lastRevisedAt && String(doc.adsRevNote || "").trim()){
-    h += '<div class="sumnote"><em>Yang diubah, ' + esc(fmtShort(doc.lastRevisedAt)) + '</em>' + esc(doc.adsRevNote) + '</div>';
-  }
-  h += '<div class="cnote">Budget tetap sesuai kesepakatan. Yang perlu disetujui hanya iklan pengganti. ' +
-    'Kalau ada postingan Instagram lain yang menurut Anda lebih cocok, Anda bisa mengusulkannya.</div></div>';
+  h += '</div></div>';
   return h;
 }
 function suggestHtml(it){
@@ -2890,16 +2984,23 @@ function endHtml(items){
     var st = stateOf(it);
     if(st === "approved") a++; else if(st === "new") n++; else if(st === "sent") s++; else w++;
   });
-  var h = '<div class="end"><h2>' + (isAds() ? "Status persetujuan Anda" : "Ringkasan") + '</h2><div class="sum"><div class="a"><b>' + a + '</b><span>disetujui</span></div>';
-  if(n) h += '<div class="n"><b>' + n + '</b><span>versi baru, menunggu Anda</span></div>';
-  if(s) h += '<div><b>' + s + '</b><span>sedang direvisi tim</span></div>';
-  h += '<div><b>' + w + '</b><span>belum ditanggapi</span></div></div>';
+  var h = '<div class="end">';
+  // Ads Swap (9 Des): kotak status dihapus, isinya sama dengan bar di atas.
+  if(!isSwap()){
+    h += '<h2>' + (isAds() ? "Status persetujuan Anda" : "Ringkasan") + '</h2><div class="sum"><div class="a"><b>' + a + '</b><span>disetujui</span></div>';
+    if(n) h += '<div class="n"><b>' + n + '</b><span>versi baru, menunggu Anda</span></div>';
+    if(s) h += '<div><b>' + s + '</b><span>sedang direvisi tim</span></div>';
+    h += '<div><b>' + w + '</b><span>belum ditanggapi</span></div></div>';
+  }
   // Ads Preview / Ads Swap: kalimat penutup dihapus atas masukan tim Operations (19 Nov).
   if(isOpen() && !isAds()){
     h += '<p>Yang sudah disetujui langsung kami jadwalkan. Kalau masih ada yang perlu diubah, tulis di bawah kontennya dan versi barunya akan muncul di halaman ini juga, lewat link yang sama.</p>';
   }
   var dlt = dlText(items);
   if(dlt) h += '<div class="dlend">' + dlt + '</div>';
+  if(isSwap() && isOpen() && myName){
+    h += '<div class="me2 sw-me">Menanggapi sebagai <b>' + esc(myName) + '</b><button data-a="rename">ganti</button></div>';
+  }
   h += '<div class="fine">Halaman ini dibuat UBAH Digital untuk ' + esc(doc.client || "") +
     '. Semua tanggapan tercatat dan langsung sampai ke tim.<span class="noprint"><br><br>' +
     'Kalau dibuka dari iPhone, matikan mode True Tone supaya warna gambar terlihat sebagaimana aslinya.</span></div></div>';
