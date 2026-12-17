@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' https://www.gstatic.com 'sha256-A6/VMJDJ2OJGMsZ96GxDymYmHfdlWOj9R5MtlYQpzS0='; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' https://www.gstatic.com 'sha256-e8vIKYJjfTfoyzoRaJmXI3g8L1e7tiTe090lK7nF+Ew='; object-src 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <!-- Kartu link di WhatsApp/Telegram (19 Nov). Gambar sama untuk semua klien: WhatsApp
@@ -969,6 +969,21 @@ a{color:inherit}
 .drow.cpr img,.drow.cpr i{width:64px;height:36px;object-fit:cover}
 .wdl{display:block;margin-top:12px;background:var(--c);color:#fff;text-align:center;border-radius:12px;padding:13px;font-weight:700;text-decoration:none}
 .wsoon{display:block;margin-top:8px;color:var(--mid);font-size:13px}
+.wopen{display:block;text-align:center;border:1.5px solid var(--c);color:var(--c);border-radius:11px;padding:10px;font-weight:700;font-size:14px;text-decoration:none;margin:2px 0 9px}
+.wcl{margin:10px var(--pad) 4px;padding:10px 12px;border-radius:12px;background:#f7f5f2}
+.wcl>b{display:block;font-size:13.5px}
+.wcl>span{display:block;font-size:12px;color:var(--mid);margin-bottom:5px}
+.wcl button{display:flex;gap:9px;align-items:center;width:100%;text-align:left;border:none;background:none;padding:6px 0;font-size:13.5px;color:inherit}
+.wcl button i{flex:none;width:20px;height:20px;border-radius:6px;border:1.5px solid #b9b3ad;font-style:normal;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;background:#fff}
+.wcl button.on i{background:var(--ok);border-color:var(--ok);color:#fff}
+.who{background:#fff;border:1.5px solid var(--hair);border-radius:14px;padding:13px 14px;margin-bottom:12px;text-align:left}
+.who h3{font-size:15px;margin-bottom:6px}
+.whg{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mid);margin:10px 0 3px}
+.whr{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:4px 0;border-bottom:1px solid var(--hair)}
+.whr span{color:var(--mid)}
+.whr b{text-align:right;font-weight:600}
+.who p{font-size:13px;margin-top:8px}
+.whl{margin-top:10px;font-size:12.5px;background:#f7f5f2;border-radius:10px;padding:9px 10px;line-height:1.45}
 </style>
 </head>
 <body>
@@ -1116,6 +1131,16 @@ function isWeb(){ return !!(doc && (doc.kind === "web" || doc.kind === "compro")
 // Preview Company Profile (17 Des): satu item = satu slide; setujui sekali ketuk, lalu
 // halaman turun otomatis ke slide berikutnya yang belum disetujui.
 function isCompro(){ return !!(doc && doc.kind === "compro"); }
+// Tahap 2 Preview Website (17 Des): situs jadi = screenshot + tombol buka halaman asli + daftar cek.
+function isSite(){ return !!(doc && doc.kind === "web" && doc.stage === "site"); }
+function webChecked(it){
+  var last = {};
+  responses.filter(function(r){ return r.itemId === it.id && r.kind === "check"; })
+    .sort(function(a, b){ return String(a.at).localeCompare(String(b.at)); })
+    .forEach(function(r){ last[r.ref] = r.text === "on"; });
+  return last;
+}
+function safeUrl(u){ u = String(u || ""); return /^https?:\/\//i.test(u) ? u : ""; }
 var webTab = {};                  // { kunci halaman: itemId versi yang sedang dibuka }
 var pinAt = {};                   // { itemId: { x, y } } titik yang diketuk, belum dikirim
 var WEB_CHUNK_H = 1000;           // = tinggi potongan gambar di tracker
@@ -1397,7 +1422,7 @@ function act(a, id, n, el){
   if(a === "pdf"){ printNow(0); return; }
   if(a === "zoom"){ openZoom(id, Number(n) || 0); return; }
   var it = id ? itemById(id) : null;
-  if(isWeb() && (a === "goto" || a === "wtab" || a === "pin" || a === "unpin" || a === "wsay" || a === "wfold" || a === "wunfold" || a === "capprove")){ webAct(a, id, n, el); return; }
+  if(isWeb() && (a === "goto" || a === "wtab" || a === "pin" || a === "unpin" || a === "wsay" || a === "wfold" || a === "wunfold" || a === "capprove" || a === "wcheck")){ webAct(a, id, n, el); return; }
   if(a === "goto"){
     // Iklan di bab yang terlipat dibuka dulu, baru digulir ke sana.
     var t = document.getElementById("k_" + id);
@@ -1925,6 +1950,11 @@ function coverHtml(){
   if(isProof()) return proofCoverHtml(logos, title, light, dk);
   if(isSwap()) return swapCoverHtml(logos, title, until, light, dk);
   if(isAds()) return adsCoverHtml(logos, title, until, light);
+  if(isSite()){
+    return '<div class="cov' + (light ? " light" : "") + (dk ? " dk" : "") + '">' + logos +
+      '<div class="tx"><div class="k">Preview situs jadi</div>' + title +
+      '<div class="per">' + webPagesOf().length + ' halaman · Desktop & HP' + (doc.greeting ? '<br>' + esc(doc.greeting) : '') + '</div></div></div>';
+  }
   if(isCompro()){
     return '<div class="cov' + (light ? " light" : "") + (dk ? " dk" : "") + '">' + logos +
       '<div class="tx"><div class="k">Preview company profile</div>' + title +
@@ -3133,6 +3163,12 @@ function webNextAfter(id){
   el.classList.add("hl"); setTimeout(function(){ el.classList.remove("hl"); }, 1600);
 }
 function webAct(a, id, n, el){
+  if(a === "wcheck"){
+    var itc = itemById(id); if(!itc || !isOpen()) return;
+    var on = !webChecked(itc)[n];
+    needName(function(){ send(id, "check", on ? "on" : "off", { ref: n }, on ? "Dicentang." : "Centang dibatalkan."); });
+    return;
+  }
   if(a === "capprove"){
     var it0 = itemById(id); if(!it0 || approvalOf(it0)) return;
     needName(function(){ send(id, "approve", "", null, "Slide disetujui."); });
@@ -3157,7 +3193,7 @@ function webAct(a, id, n, el){
     var t2 = document.getElementById("k_" + id); if(t2 && t2.scrollIntoView) t2.scrollIntoView({ block: "start" }); }
 }
 function renderWeb(){
-  try{ document.title = (isCompro() ? "Preview Company Profile " : "Preview Desain Website ") + (doc.client || ""); }catch(e){}
+  try{ document.title = (isCompro() ? "Preview Company Profile " : isSite() ? "Preview Situs " : "Preview Desain Website ") + (doc.client || ""); }catch(e){}
   var items = doc.items || [], pages = webPagesOf();
   var sig = "web|" + pages.map(function(p){ return p.key + ":" + p.items.map(function(x){ return x.id; }).join(","); }).join("|");
   if(cache.__sig !== sig){
@@ -3202,6 +3238,8 @@ function webTitle(pg, pi, n){
 }
 function webMedia(pg, it){
   var h = '<div class="wmed">';
+  var su = isSite() ? safeUrl(it.url || doc.siteUrl) : "";
+  if(su) h += '<a class="wopen" href="' + esc(su) + '" target="_blank" rel="noopener noreferrer">↗ Buka halaman asli</a>';
   if(pg.items.length > 1){
     h += '<div class="wtabs" role="tablist">';
     pg.items.forEach(function(x){
@@ -3276,6 +3314,15 @@ function webTalk(it, pg){
       : '<div class="wpl"><b>Komentar umum</b> · ' + name + '</div>';
     h += lab + sayHtml(it, pa ? "Apa yang perlu diubah di titik ini?" : (isCompro() ? "Masukan untuk slide ini secara umum." : "Masukan untuk halaman ini secara umum."), "");
   }
+  if(isSite() && (doc.checklist || []).length){
+    var ck = webChecked(it);
+    h += '<div class="wcl"><b>Daftar cek</b><span>Coba di halaman asli, lalu centang. Ini hanya pengingat.</span>';
+    doc.checklist.forEach(function(c){
+      h += '<button data-a="wcheck" data-id="' + id + '" data-n="' + esc(c.id) + '" class="' + (ck[c.id] ? "on" : "") + '" aria-pressed="' + (!!ck[c.id]) + '">' +
+        '<i>' + (ck[c.id] ? "✓" : "") + '</i>' + esc(c.text) + '</button>';
+    });
+    h += '</div>';
+  }
   if(isCompro()){
     h += '<div class="acts2"><button class="ap" data-a="capprove" data-id="' + id + '"' + (sending[it.id] ? " disabled" : "") + '>✓ Setujui ' + name + '</button>' +
       (pa || saying[it.id] ? '' : '<button class="km" data-a="wsay" data-id="' + id + '">💬 Komentar umum</button>') + '</div>';
@@ -3324,7 +3371,25 @@ function webEnd(items){
   var a = 0, n = 0, s = 0, w = 0;
   items.forEach(function(it){ var st = stateOf(it); if(st === "approved") a++; else if(st === "new") n++; else if(st === "sent") s++; else w++; });
   var h = '<div class="end">';
-  if(items.length && a === items.length && isCompro()){
+  if(items.length && a === items.length && isSite()){
+    var ho = doc.handover || {}, rows = [
+      ["Domain", [["Domain", ho.domain], ["Registrar", ho.registrar], ["Aktif sejak", ho.domainSince], ["Jatuh tempo", ho.domainDue], ["Bayar perpanjangan ke", ho.domainPay]]],
+      ["Hosting / server", [["Penyedia & paket", ho.host], ["Jatuh tempo", ho.hostDue], ["Bayar perpanjangan ke", ho.hostPay]]],
+      ["SSL", [["Penyedia", ho.ssl], ["Berlaku s/d", ho.sslUntil]]]];
+    h += '<div class="wok"><b>Situs siap live ✓</b>Terima kasih' + (myName ? ', ' + esc(myName) : '') + '. Website ' + esc(doc.client || "") +
+      ' sudah disetujui dan siap ditayangkan.</div>';
+    var any = rows.some(function(g){ return g[1].some(function(x){ return String(x[1] || "").trim(); }); });
+    if(any || ho.note){
+      h += '<div class="who"><h3>Dokumen serah terima</h3>';
+      rows.forEach(function(g){
+        var f = g[1].filter(function(x){ return String(x[1] || "").trim(); }); if(!f.length) return;
+        h += '<div class="whg">' + esc(g[0]) + '</div>';
+        f.forEach(function(x){ h += '<div class="whr"><span>' + esc(x[0]) + '</span><b>' + esc(x[1]) + '</b></div>'; });
+      });
+      if(ho.note) h += '<p>' + esc(ho.note) + '</p>';
+      h += '<div class="whl">🔒 <b>Akses login</b> Data login dikirim terpisah oleh tim UBAH Digital langsung ke PIC Anda, tidak lewat halaman ini.</div></div>';
+    }
+  } else if(items.length && a === items.length && isCompro()){
     var fp = String(doc.finalPdf || "");
     h += '<div class="wok"><b>Company profile disetujui ✓</b>Terima kasih' + (myName ? ', ' + esc(myName) : '') + '. Semua ' + items.length + ' slide sudah disetujui.' +
       (/^https:\/\//i.test(fp) ? '<a class="wdl" href="' + esc(fp) + '" target="_blank" rel="noopener">⬇ Unduh PDF final</a>'
@@ -3336,7 +3401,8 @@ function webEnd(items){
     if(n) h += '<div class="n"><b>' + n + '</b><span>versi baru, menunggu Anda</span></div>';
     if(s) h += '<div><b>' + s + '</b><span>sedang direvisi tim</span></div>';
     h += '<div><b>' + w + '</b><span>belum ditanggapi</span></div></div>';
-    if(isOpen() && isCompro()) h += '<p>Komentar Anda langsung sampai ke tim, dan slide perbaikannya muncul di halaman ini juga, lewat link yang sama.</p>';
+    if(isOpen() && isSite()) h += '<p>Hitungan di atas per versi (Desktop dan HP masing-masing). Penilaian tampilan di screenshot; fungsi (menu, tombol, form) dicoba lewat “Buka halaman asli”.</p>';
+    else if(isOpen() && isCompro()) h += '<p>Komentar Anda langsung sampai ke tim, dan slide perbaikannya muncul di halaman ini juga, lewat link yang sama.</p>';
     else if(isOpen()) h += '<p>Hitungan di atas per versi (Desktop dan HP masing-masing). Komentar Anda langsung sampai ke tim, dan versi perbaikannya muncul di halaman ini juga, lewat link yang sama.</p>';
   }
   if(isOpen() && myName) h += '<div class="me2 sw-me">Menanggapi sebagai <b>' + esc(myName) + '</b><button data-a="rename">ganti</button></div>';
