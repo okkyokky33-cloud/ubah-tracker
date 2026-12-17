@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' https://www.gstatic.com 'sha256-oH6uFqnM87DAI4gPpE/QZa4XY/N5BUl9fhrchG4l0yg='; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' https://www.gstatic.com 'sha256-A6/VMJDJ2OJGMsZ96GxDymYmHfdlWOj9R5MtlYQpzS0='; object-src 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <!-- Kartu link di WhatsApp/Telegram (19 Nov). Gambar sama untuk semua klien: WhatsApp
@@ -924,6 +924,7 @@ a{color:inherit}
 }
 /* Preview Website (16 Des) */
 .web .ck .cin{display:block !important;padding:0 !important}
+.web .ck.isdone .cin{display:none !important}
 .web .ck .chd{padding:14px var(--pad) 10px !important}
 .web .ck .ctx{padding:0 0 4px}
 .wmed{padding:0 var(--pad)}
@@ -963,6 +964,11 @@ a{color:inherit}
 .wfl button u{flex:none;color:var(--c);font-size:12px}
 .wok{background:#eaf5ee;border-radius:14px;padding:16px;font-size:14px;line-height:1.5;margin-bottom:12px}
 .wok b{display:block;font-size:17px;color:var(--ok);margin-bottom:4px}
+.wimg.cp{background:none;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.wcard.hl{box-shadow:0 0 0 3px var(--c);transition:box-shadow .3s}
+.drow.cpr img,.drow.cpr i{width:64px;height:36px;object-fit:cover}
+.wdl{display:block;margin-top:12px;background:var(--c);color:#fff;text-align:center;border-radius:12px;padding:13px;font-weight:700;text-decoration:none}
+.wsoon{display:block;margin-top:8px;color:var(--mid);font-size:13px}
 </style>
 </head>
 <body>
@@ -1106,7 +1112,10 @@ function applyBrand(){
 function isAds(){ return !!(doc && doc.kind === "ads"); }
 // Preview Website (16 Des): satu item = satu halaman x satu versi (Desktop/HP). Klien menaruh
 // pin di gambar desain lalu menulis komentarnya; persetujuan per versi.
-function isWeb(){ return !!(doc && doc.kind === "web"); }
+function isWeb(){ return !!(doc && (doc.kind === "web" || doc.kind === "compro")); }
+// Preview Company Profile (17 Des): satu item = satu slide; setujui sekali ketuk, lalu
+// halaman turun otomatis ke slide berikutnya yang belum disetujui.
+function isCompro(){ return !!(doc && doc.kind === "compro"); }
 var webTab = {};                  // { kunci halaman: itemId versi yang sedang dibuka }
 var pinAt = {};                   // { itemId: { x, y } } titik yang diketuk, belum dikirim
 var WEB_CHUNK_H = 1000;           // = tinggi potongan gambar di tracker
@@ -1185,6 +1194,7 @@ function pageOfDoc(){
   if(isAdsRpt()) return "laporan-ads.html";
   if(doc.kind === "ads") return doc.mode === "swap" && doc.swap ? "swap.html" : "ads.html";
   if(doc.kind === "web") return "website.html";
+  if(doc.kind === "compro") return "compro.html";
   return "preview.html";
 }
 function fixAddress(){
@@ -1338,9 +1348,12 @@ function send(itemId, kind, text, extra, okMsg){
       mine[ref.id] = 1;
       lsSet("ubahpv_mine_" + token, Object.keys(mine).join(","));
       delete drafts[itemId]; delete slideOn[itemId]; delete pend[itemId]; delete plink[itemId]; delete pinAt[itemId];
+      if(isWeb()) delete saying[itemId];
     }
     if(kind === "edit") editing = null;
-    if(kind === "approve"){ delete reopened[itemId]; delete saying[itemId]; }
+    if(kind === "approve"){ delete reopened[itemId]; delete saying[itemId];
+      if(isWeb()){ var wp = webPageOfItem(itemId); if(wp) delete reopened[wp.key]; }
+      if(isCompro()) setTimeout(function(){ webNextAfter(itemId); }, 350); }
     delete asking[itemId];
     toast(okMsg || "Terkirim.");
   }).catch(function(e){
@@ -1384,7 +1397,7 @@ function act(a, id, n, el){
   if(a === "pdf"){ printNow(0); return; }
   if(a === "zoom"){ openZoom(id, Number(n) || 0); return; }
   var it = id ? itemById(id) : null;
-  if(isWeb() && (a === "goto" || a === "wtab" || a === "pin" || a === "unpin" || a === "wsay" || a === "wfold" || a === "wunfold")){ webAct(a, id, n, el); return; }
+  if(isWeb() && (a === "goto" || a === "wtab" || a === "pin" || a === "unpin" || a === "wsay" || a === "wfold" || a === "wunfold" || a === "capprove")){ webAct(a, id, n, el); return; }
   if(a === "goto"){
     // Iklan di bab yang terlipat dibuka dulu, baru digulir ke sana.
     var t = document.getElementById("k_" + id);
@@ -1912,6 +1925,11 @@ function coverHtml(){
   if(isProof()) return proofCoverHtml(logos, title, light, dk);
   if(isSwap()) return swapCoverHtml(logos, title, until, light, dk);
   if(isAds()) return adsCoverHtml(logos, title, until, light);
+  if(isCompro()){
+    return '<div class="cov' + (light ? " light" : "") + (dk ? " dk" : "") + '">' + logos +
+      '<div class="tx"><div class="k">Preview company profile</div>' + title +
+      '<div class="per">' + (doc.items || []).length + ' slide' + (doc.greeting ? ' · ' + esc(doc.greeting) : '') + '</div></div></div>';
+  }
   if(isWeb()){
     var pg = webPagesOf(), hasHp = (doc.items || []).some(function(x){ return x.view === "HP"; });
     var hasDk = (doc.items || []).some(function(x){ return x.view !== "HP"; });
@@ -2004,7 +2022,7 @@ function headC(items){
   var h = coverHtml() + pdfBtn();
   if(isArchived()){
     h += doc.closedReason === "done"
-      ? '<div class="banner done">Semua ' + (isAds() ? "iklan" : isWeb() ? "halaman desain" : "konten") + ' di halaman ini sudah disetujui dan diproses. ' +
+      ? '<div class="banner done">Semua ' + (isAds() ? "iklan" : isCompro() ? "slide" : isWeb() ? "halaman desain" : "konten") + ' di halaman ini sudah disetujui dan diproses. ' +
         'Halaman disimpan sebagai catatan dan tidak menerima tanggapan baru.</div>'
       : '<div class="banner warn">Halaman ini sudah ditutup oleh tim UBAH dan tidak menerima tanggapan baru. ' +
         'Hubungi tim UBAH kalau butuh link terbaru.</div>';
@@ -2025,7 +2043,7 @@ function headC(items){
   }
   if(isOpen() && fresh.length){
     h += '<button class="notice" data-a="goto" data-id="' + esc(fresh[0].id) + '"><b>' + fresh.length +
-      (isAds() ? ' iklan' : isWeb() ? ' halaman/versi' : ' konten') + ' sudah direvisi</b> dan menunggu tanggapan Anda. <u>Lihat</u></button>';
+      (isAds() ? ' iklan' : isCompro() ? ' slide' : isWeb() ? ' halaman/versi' : ' konten') + ' sudah direvisi</b> dan menunggu tanggapan Anda. <u>Lihat</u></button>';
   }
   return h;
 }
@@ -3103,7 +3121,23 @@ function webDone(pg){ return pg.items.every(function(x){ return stateOf(x) === "
 function webNum(it, cid){ var o = openComments(it); for(var i = 0; i < o.length; i++) if(o[i].id === cid) return i + 1; return 0; }
 function webFixesOf(it){ return (doc.fixes || []).filter(function(f){ return f && f.itemId === it.id; }); }
 function webRespById(rid){ for(var i = 0; i < responses.length; i++) if(responses[i].id === rid) return responses[i]; return null; }
+function webNextAfter(id){
+  var pg = webPagesOf(), at = -1;
+  for(var i = 0; i < pg.length; i++) for(var j = 0; j < pg[i].items.length; j++) if(pg[i].items[j].id === id) at = i;
+  var nx = null;
+  for(var k = at + 1; k < pg.length && !nx; k++) if(!webDone(pg[k])) nx = pg[k];
+  for(var k2 = 0; k2 < at && !nx; k2++) if(!webDone(pg[k2])) nx = pg[k2];
+  if(!nx) return;
+  var el = document.getElementById("k_" + nx.key); if(!el) return;
+  if(el.scrollIntoView) el.scrollIntoView({ block: "start", behavior: "smooth" });
+  el.classList.add("hl"); setTimeout(function(){ el.classList.remove("hl"); }, 1600);
+}
 function webAct(a, id, n, el){
+  if(a === "capprove"){
+    var it0 = itemById(id); if(!it0 || approvalOf(it0)) return;
+    needName(function(){ send(id, "approve", "", null, "Slide disetujui."); });
+    return;
+  }
   if(a === "goto"){
     var pg = webPageOfItem(id); if(!pg) return;
     webTab[pg.key] = id; reopened[pg.key] = 1; render(true);
@@ -3123,7 +3157,7 @@ function webAct(a, id, n, el){
     var t2 = document.getElementById("k_" + id); if(t2 && t2.scrollIntoView) t2.scrollIntoView({ block: "start" }); }
 }
 function renderWeb(){
-  try{ document.title = "Preview Desain Website " + (doc.client || ""); }catch(e){}
+  try{ document.title = (isCompro() ? "Preview Company Profile " : "Preview Desain Website ") + (doc.client || ""); }catch(e){}
   var items = doc.items || [], pages = webPagesOf();
   var sig = "web|" + pages.map(function(p){ return p.key + ":" + p.items.map(function(x){ return x.id; }).join(","); }).join("|");
   if(cache.__sig !== sig){
@@ -3151,6 +3185,13 @@ function renderWeb(){
   setPart("p_end", webEnd(items));
 }
 function webTitle(pg, pi, n){
+  if(isCompro()){
+    var it = pg.items[0], s0 = stateOf(it);
+    return '<div class="mrow"><span>Slide ' + (pi + 1) + ' dari ' + n + '</span>' +
+      (s0 === "approved" ? '<span class="tag ok">Disetujui</span>' : s0 === "new" ? '<span class="tag new">Diperbarui</span>'
+        : s0 === "sent" ? '<span class="tag sent">Ada komentar</span>' : '<span class="tag wait">Menunggu</span>') + '</div>' +
+      '<h3>' + webHead(pg, pi) + '</h3>';
+  }
   var st = pg.items.map(function(it){ var s = stateOf(it);
     return esc(it.view || "Desktop") + " " + (s === "approved" ? "✓" : s === "new" ? "versi baru" : s === "sent" ? openComments(it).length + " komentar" : "menunggu"); }).join(" · ");
   var h = '<div class="mrow"><span>Halaman ' + (pi + 1) + ' dari ' + n + '</span>' +
@@ -3173,7 +3214,7 @@ function webMedia(pg, it){
   var imgs = images[it.imagesDoc] || [], w = Number(it.w) || 0, hh = Number(it.h) || 0;
   var need = hh ? Math.ceil(hh / WEB_CHUNK_H) : 1, loading = imgs.length < need;
   var canPin = isOpen() && !approvalOf(it);
-  h += '<div class="wimg ' + (it.view === "HP" ? "hp" : "dk") + '"><div class="wstk' + (canPin ? " can" : "") + '"' +
+  h += '<div class="wimg ' + (isCompro() ? "cp" : it.view === "HP" ? "hp" : "dk") + '"><div class="wstk' + (canPin ? " can" : "") + '"' +
     (w && hh ? ' style="aspect-ratio:' + w + ' / ' + hh + '"' : '') +
     (canPin ? ' data-a="pin" data-id="' + esc(it.id) + '"' : '') + '>';
   imgs.forEach(function(src, k){
@@ -3192,13 +3233,13 @@ function webMedia(pg, it){
   var pa = pinAt[it.id];
   if(pa) h += '<span class="wpin nw" style="left:' + (pa.x * 100) + '%;top:' + (pa.y * 100) + '%">+</span>';
   h += '</div></div>';
-  if(canPin) h += '<div class="whint">' + (loading ? "Memuat gambar… " : "") + 'Ketuk bagian mana pun di gambar untuk memberi komentar' +
+  if(canPin) h += '<div class="whint">' + (loading ? "Memuat gambar… " : "") + 'Ketuk bagian mana pun di ' + (isCompro() ? "slide" : "gambar") + ' untuk memberi komentar' +
     (it.view === "HP" ? "" : " · cubit untuk zoom") + '</div>';
   return h + '</div>';
 }
 function webTalk(it, pg){
   var id = esc(it.id), ap = approvalOf(it), open = openComments(it), h = '';
-  var name = esc(pg.page) + ' · ' + esc(it.view || "Desktop");
+  var name = isCompro() ? "slide " + esc(String(webIndexOf(pg) + 1)) : esc(pg.page) + ' · ' + esc(it.view || "Desktop");
   var old = oldComments(it);
   if(old.length){
     h += '<details class="old"><summary>' + old.length + ' tanggapan sebelumnya, sudah ditindaklanjuti</summary>';
@@ -3231,11 +3272,14 @@ function webTalk(it, pg){
   if(!isOpen()) return h;
   var pa = pinAt[it.id];
   if(pa || saying[it.id] || (drafts[it.id] || "").trim()){
-    var lab = pa ? '<div class="wpl"><b>Komentar di titik ini</b> · ' + esc(it.view || "Desktop") + ' <button data-a="unpin" data-id="' + id + '">batal titik</button></div>'
+    var lab = pa ? '<div class="wpl"><b>Komentar di titik ini</b>' + (isCompro() ? '' : ' · ' + esc(it.view || "Desktop")) + ' <button data-a="unpin" data-id="' + id + '">batal titik</button></div>'
       : '<div class="wpl"><b>Komentar umum</b> · ' + name + '</div>';
-    h += lab + sayHtml(it, pa ? "Apa yang perlu diubah di titik ini?" : "Masukan untuk halaman ini secara umum.", "");
+    h += lab + sayHtml(it, pa ? "Apa yang perlu diubah di titik ini?" : (isCompro() ? "Masukan untuk slide ini secara umum." : "Masukan untuk halaman ini secara umum."), "");
   }
-  if(asking[it.id]){
+  if(isCompro()){
+    h += '<div class="acts2"><button class="ap" data-a="capprove" data-id="' + id + '"' + (sending[it.id] ? " disabled" : "") + '>✓ Setujui ' + name + '</button>' +
+      (pa || saying[it.id] ? '' : '<button class="km" data-a="wsay" data-id="' + id + '">💬 Komentar umum</button>') + '</div>';
+  } else if(asking[it.id]){
     h += '<div class="conf"><p><b>Setujui ' + name + '?</b>Kami lanjutkan desain halaman ini ke tahap berikutnya. ' +
       'Masih bisa dibatalkan selama link berlaku.</p><div class="bb">' +
       '<button class="y" data-a="approve" data-id="' + id + '"' + (sending[it.id] ? " disabled" : "") + '>Ya, setujui</button>' +
@@ -3246,8 +3290,14 @@ function webTalk(it, pg){
   }
   return h;
 }
+// Judul slide bawaan "Slide 3" tidak perlu diberi nomor lagi ("3 · Slide 3").
+function webHead(pg, i){ var t = String(pg.page || ""); return t === "Slide " + (i + 1) ? esc(t) : (i + 1) + ' · ' + esc(t); }
+function webIndexOf(pg){ var a = webPagesOf(); for(var i = 0; i < a.length; i++) if(a[i].key === pg.key) return i; return 0; }
 function webDoneRow(pg){
   var it = pg.items[0], img = (images[it.imagesDoc] || [])[0], ap = approvalOf(it);
+  if(isCompro()) return '<div class="drow cpr">' + (img ? '<img src="' + esc(img) + '" alt="">' : '<i></i>') +
+    '<div class="x"><b>' + webHead(pg, webIndexOf(pg)) + '</b><span>✓ Disetujui' + (ap ? ' ' + esc(ap.picName || "") : '') + '</span></div><span class="ac">' +
+    '<button data-a="wunfold" data-id="' + esc(pg.key) + '">Lihat</button></span></div>';
   return '<div class="drow">' + (img ? '<img src="' + esc(img) + '" alt="">' : '<i></i>') +
     '<div class="x"><b>' + esc(pg.page) + '</b><span>' + pg.items.map(function(x){ return esc(x.view || "Desktop") + " ✓"; }).join(" · ") +
     (ap ? ' · ' + esc(ap.picName || "") + ', ' + esc(fmtShort(ap.at)) : '') + '</span></div><span class="ac">' +
@@ -3274,14 +3324,20 @@ function webEnd(items){
   var a = 0, n = 0, s = 0, w = 0;
   items.forEach(function(it){ var st = stateOf(it); if(st === "approved") a++; else if(st === "new") n++; else if(st === "sent") s++; else w++; });
   var h = '<div class="end">';
-  if(items.length && a === items.length){
+  if(items.length && a === items.length && isCompro()){
+    var fp = String(doc.finalPdf || "");
+    h += '<div class="wok"><b>Company profile disetujui ✓</b>Terima kasih' + (myName ? ', ' + esc(myName) : '') + '. Semua ' + items.length + ' slide sudah disetujui.' +
+      (/^https:\/\//i.test(fp) ? '<a class="wdl" href="' + esc(fp) + '" target="_blank" rel="noopener">⬇ Unduh PDF final</a>'
+        : '<span class="wsoon">File final kami kirim segera.</span>') + '</div>';
+  } else if(items.length && a === items.length){
     h += '<div class="wok"><b>Desain disetujui ✓</b>Terima kasih. Semua halaman sudah disetujui. Kami mulai pembangunan website, dan link untuk mengecek situsnya kami kirim setelah siap.</div>';
   } else {
     h += '<h2>Ringkasan</h2><div class="sum"><div class="a"><b>' + a + '</b><span>disetujui</span></div>';
     if(n) h += '<div class="n"><b>' + n + '</b><span>versi baru, menunggu Anda</span></div>';
     if(s) h += '<div><b>' + s + '</b><span>sedang direvisi tim</span></div>';
     h += '<div><b>' + w + '</b><span>belum ditanggapi</span></div></div>';
-    if(isOpen()) h += '<p>Hitungan di atas per versi (Desktop dan HP masing-masing). Komentar Anda langsung sampai ke tim, dan versi perbaikannya muncul di halaman ini juga, lewat link yang sama.</p>';
+    if(isOpen() && isCompro()) h += '<p>Komentar Anda langsung sampai ke tim, dan slide perbaikannya muncul di halaman ini juga, lewat link yang sama.</p>';
+    else if(isOpen()) h += '<p>Hitungan di atas per versi (Desktop dan HP masing-masing). Komentar Anda langsung sampai ke tim, dan versi perbaikannya muncul di halaman ini juga, lewat link yang sama.</p>';
   }
   if(isOpen() && myName) h += '<div class="me2 sw-me">Menanggapi sebagai <b>' + esc(myName) + '</b><button data-a="rename">ganti</button></div>';
   h += '<div class="fine">Halaman ini dibuat UBAH Digital untuk ' + esc(doc.client || "") + '. Semua tanggapan tercatat dan langsung sampai ke tim.</div></div>';
