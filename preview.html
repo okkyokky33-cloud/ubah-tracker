@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' https://www.gstatic.com 'sha256-e8vIKYJjfTfoyzoRaJmXI3g8L1e7tiTe090lK7nF+Ew='; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' https://www.gstatic.com 'sha256-bACaIVOc9nJUYJZL4sDNnlf8HJITDkZpH8uOB0HRPPw='; object-src 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <!-- Kartu link di WhatsApp/Telegram (19 Nov). Gambar sama untuk semua klien: WhatsApp
@@ -984,6 +984,305 @@ a{color:inherit}
 .whr b{text-align:right;font-weight:600}
 .who p{font-size:13px;margin-top:8px}
 .whl{margin-top:10px;font-size:12.5px;background:#f7f5f2;border-radius:10px;padding:9px 10px;line-height:1.45}
+
+/* ================= Konten Preview bingkai Instagram (18 Des) =================
+   Satu daftar dengan bingkai asli per jenis (Feed, Carousel, Reels, Story), tab Post/Grid,
+   bar menempel di bawah, dan komentar di lembar dari bawah. */
+.kv .card.ck.kig{margin:10px 0 0;border-radius:0;box-shadow:none;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);scroll-margin-top:52px}
+.kv .card.ck.kig.khide{display:none}
+.kv .kig .chd{padding:0}
+.igh{display:flex;align-items:center;gap:9px;padding:10px 12px}
+.igh .av{width:32px;height:32px;border-radius:50%;flex:none;overflow:hidden;background:var(--brand);color:var(--onbrand);
+  display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;box-shadow:0 0 0 2px #fff,0 0 0 3.5px #e3d7f3}
+.igh .av img{width:100%;height:100%;object-fit:contain;background:#fff}
+.igh .av.br img{background:var(--brand)}
+.igh .who{flex:1;min-width:0;line-height:1.25;background:none;border:0;border-radius:0;padding:0;margin:0}
+.igh .who b{display:block;font-size:13.5px;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.igh .who span{font-size:11.5px;color:var(--soft)}
+.igh .tag{font-size:11px;padding:3px 9px}
+.kname{padding:0 12px 9px;font-size:13px;color:var(--mid);line-height:1.4;word-wrap:break-word}
+.kname b{color:var(--ink);font-weight:650}
+.kname i{font-style:normal;color:var(--soft);margin-right:5px}
+.kig .chd .revnote{margin:0 12px 10px}
+.igf img{width:100%;height:auto;background:#f3f2f1}
+.igc{position:relative;background:#f3f2f1}
+.igc .mcar{align-items:flex-start}
+.igc .mcar img{height:auto}
+.igc .mcount{position:absolute;right:10px;top:10px;background:rgba(0,0,0,.6);color:#fff;font-size:11.5px;font-weight:650;padding:2px 9px;border-radius:99px}
+.kig .mdots{display:flex;justify-content:center;gap:4px;padding:8px 0 2px}
+.kig .mdots i{width:6px;height:6px;border-radius:50%;background:#d6d2d0;display:block}
+.igr,.igs{position:relative;width:min(100%,330px);aspect-ratio:9/16;margin:4px auto 0;border-radius:12px;overflow:hidden;background:#111;color:#fff}
+.igr .vt{border-radius:0;height:100%}
+.igr .ov2,.igs .ov2{position:absolute;left:0;right:0;pointer-events:none;z-index:3;font-size:11.5px;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.igr .ov2.t{top:10px;left:10px;font-weight:700}
+.igr .ov2.b{bottom:12px;left:12px;right:52px;line-height:1.4}
+.igr .ov2.s{right:12px;left:auto;bottom:70px;display:flex;flex-direction:column;gap:16px;font-size:18px;align-items:center}
+.igr .nov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font-size:13px;color:#ddd}
+.igr > img{width:100%;height:100%;object-fit:cover}
+.rcov{display:flex;align-items:center;gap:10px;margin:10px 12px 0;padding:8px 10px;border:1px solid var(--hair);border-radius:12px;width:calc(100% - 24px);text-align:left}
+.rcov img{width:36px;height:48px;object-fit:cover;border-radius:6px;flex:none;background:#eee}
+.rcov span{flex:1;font-size:12.5px;color:var(--mid);line-height:1.35}
+.rcov span b{display:block;color:var(--ink);font-size:13px}
+.rcov em{font-style:normal;font-size:11px;font-weight:700;color:#fff;background:var(--new);border-radius:99px;padding:2px 8px}
+.igs img.fr{width:100%;height:100%;object-fit:cover}
+.igs .sbars{position:absolute;left:8px;right:8px;top:8px;display:flex;gap:3px;z-index:3}
+.igs .sbars i{flex:1;height:2.5px;border-radius:2px;background:rgba(255,255,255,.42);display:block}
+.igs .sbars i.on{background:#fff}
+.igs .shd{position:absolute;left:10px;top:18px;z-index:3;display:flex;align-items:center;gap:7px;font-size:12px;font-weight:650;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.igs .shd .av{width:24px;height:24px;border-radius:50%;overflow:hidden;background:var(--brand);border:1.5px solid #fff;display:flex;align-items:center;justify-content:center;font-size:9px}
+.igs .shd .av img{width:100%;height:100%;object-fit:contain;background:#fff}
+.igs .tp{position:absolute;top:0;bottom:0;width:34%;z-index:2}
+.igs .tp.l{left:0} .igs .tp.r{right:0}
+.igs .sfoot{position:absolute;left:10px;right:10px;bottom:12px;z-index:3;border:1px solid rgba(255,255,255,.75);border-radius:99px;padding:8px 13px;font-size:11.5px;opacity:.9}
+.kv .igs .vt{border-radius:0;height:100%}
+.kfr{font-size:11.5px;color:var(--soft);text-align:center;margin-top:6px}
+.igcap{padding:10px 12px 0;font-size:14px;line-height:1.55;white-space:pre-line;word-wrap:break-word}
+.igcap b{font-weight:650;margin-right:5px}
+.igdt{padding:6px 12px 0;font-size:11px;color:var(--soft);letter-spacing:.3px;text-transform:uppercase}
+.kig .ofile{margin:10px 12px 0;padding:8px 10px}
+.kig .ond2,.kig .live{margin-left:12px;margin-right:12px}
+.kig .mine{margin:12px 12px 0}
+.kig .old{margin:10px 12px 0}
+.kst{margin:12px 12px 14px;font-size:12.5px;color:var(--mid);line-height:1.5}
+.kst b{color:var(--ok)}
+.kcm{display:block;margin:8px 12px 12px;font-size:13px;color:var(--soft)}
+.ktabs{display:flex;gap:22px;padding:0 var(--pad);border-bottom:1px solid var(--hair);background:#fff}
+.ktabs button{padding:12px 0 10px;font-size:13.5px;color:var(--soft);font-weight:600;border-bottom:2px solid transparent;display:flex;align-items:center;gap:6px}
+.ktabs button.on{color:var(--ink);border-bottom-color:var(--ink)}
+.ktabs svg{width:15px;height:15px}
+.kchips{display:flex;gap:6px;padding:10px var(--pad) 2px;overflow-x:auto;scrollbar-width:none}
+.kchips::-webkit-scrollbar{display:none}
+.kchips button{flex:none;padding:6px 13px;border-radius:99px;border:1px solid var(--hair);font-size:12.5px;color:var(--mid);background:#fff}
+.kchips button.on{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}
+.kgrid-h{padding:10px var(--pad);font-size:12px;color:var(--soft);line-height:1.45}
+.kgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.kgrid button{position:relative;aspect-ratio:3/4;background:#eee;overflow:hidden;display:block}
+.kgrid img{width:100%;height:100%;object-fit:cover}
+.kgrid .ok{position:absolute;right:5px;top:5px;width:19px;height:19px;border-radius:50%;background:#fff;color:var(--ok);font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.kgrid em{position:absolute;left:6px;bottom:5px;font-style:normal;font-size:10.5px;font-weight:650;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.kgrid u{position:absolute;right:6px;bottom:5px;text-decoration:none;color:#fff;font-size:12px;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.kgrid .nimg{display:flex;align-items:center;justify-content:center;height:100%;font-size:11px;color:var(--soft);padding:6px;text-align:center}
+.kgrid-e{padding:30px var(--pad);text-align:center;font-size:13px;color:var(--soft)}
+.kv{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+.kbar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(255,255,255,.97);border-top:1px solid var(--hair);
+  padding:9px 14px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(0,0,0,.05)}
+.kbar .in{max-width:492px;margin:0 auto}
+.kbar .t{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;color:var(--soft);margin-bottom:8px}
+.kbar .t span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kbar .t b{color:var(--ink);font-weight:650}
+.kbar .t button{flex:none;font-size:12px;font-weight:650;color:var(--c)}
+.kbar .b{display:flex;gap:8px;align-items:center}
+.kbar .b button{flex:1;border-radius:12px;padding:13px 10px;font-size:14.5px;font-weight:700}
+.kbar .k{background:#111;color:#fff}
+.kbar .k[disabled]{opacity:.45}
+.kbar .o{border:1px solid #dcd8d6;background:#fff;color:var(--ink)}
+.kbar .q{font-size:13px;line-height:1.45;color:var(--mid);margin-bottom:9px}
+.kbar .q b{display:block;color:var(--ink);font-size:14.5px}
+.kbar .okl{flex:2;font-size:13px;color:var(--ok);font-weight:650;line-height:1.35}
+.kbar .okl span{display:block;font-weight:400;color:var(--soft);font-size:11.5px}
+.ksh{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;justify-content:center}
+.ksh .bg{position:absolute;inset:0;background:rgba(0,0,0,.42)}
+.ksh .in{position:relative;width:100%;max-width:520px;max-height:90vh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#fff;
+  border-radius:20px 20px 0 0;padding:8px 0 calc(14px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(0,0,0,.18)}
+.ksh .gr{width:40px;height:4px;border-radius:4px;background:#ddd;margin:2px auto 8px}
+.ksh .hd{display:flex;align-items:center;gap:10px;padding:0 var(--pad) 8px}
+.ksh .hd h3{flex:1;font-size:15px;font-weight:650;line-height:1.3;min-width:0}
+.ksh .hd h3 span{display:block;font-size:12px;font-weight:400;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ksh .hd button{font-size:22px;line-height:1;color:var(--soft);padding:4px 6px}
+.ksh .chips{padding:0 var(--pad)}
+.kpw{padding:4px var(--pad) 0;text-align:center}
+.kpin{position:relative;display:inline-block;max-width:100%;cursor:crosshair;border-radius:10px;overflow:hidden;background:#f3f2f1;vertical-align:top}
+.kpin img{display:block;max-width:100%;max-height:34vh;width:auto;height:auto}
+.kpin .pt{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#111;color:#fff;font-size:12px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px #fff,0 2px 8px rgba(0,0,0,.35);pointer-events:none}
+.kph{font-size:12px;color:var(--soft);margin:7px var(--pad) 0;line-height:1.45;text-align:center}
+.kph b{color:var(--ink);font-weight:650}
+.kph button{color:var(--c);text-decoration:underline;text-underline-offset:2px;font-size:12px;margin-left:4px}
+.ksh .say{padding-top:10px}
+.m .pin2{font-size:11px;color:var(--mid);font-weight:600;display:inline-block;margin-bottom:2px}
+.cov.kc{color:#fff}
+.cov.kc.kcol:before{background:linear-gradient(180deg,rgba(0,0,0,.08),rgba(0,0,0,.22))}
+.cov.kc.kdark{color:#141414}
+.cov.kc.kdark:before{background:linear-gradient(180deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.05) 34%,rgba(255,255,255,.15) 55%,rgba(255,255,255,.8) 100%)}
+.cov.kc.kdark.kcol:before{background:none}
+.cov.kc.kdark .cname{color:#141414;text-shadow:none}
+.cov.kc.kdark .ub{filter:brightness(0);opacity:.8}
+.cov.kc.kdark h1{text-shadow:none}
+.cov.kc.kdark .k{background:#141414;color:#fff}
+@media print{ .kbar,.ksh,.ktabs,.kchips,.kgrid,.kgrid-h,.igs .tp{display:none !important} .kv .card.ck.kig.khide{display:block !important} }
+
+/* ================= Ads Preview baru (18 Des) ================= */
+.av .card.ck.kig{background:#fff}
+.ahd2{display:flex;align-items:center;gap:8px;padding:12px 12px 2px}
+.ahd2 .tg{flex:1;min-width:0;font-size:11.5px;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wrap.cm.ads.av .kig .mock{margin:6px 0 0;max-width:none;border:0;border-radius:0;box-shadow:none}
+.av .kig .mock .who{background:none;border:0;border-radius:0;padding:0;margin:0;flex:1;min-width:0}
+.av .kig .mock .adhd .av{width:32px;height:32px;border-radius:50%;overflow:hidden;background:var(--brand);color:var(--onbrand);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.av .kig .mock .adhd .av img{width:100%;height:100%;object-fit:contain;background:#fff}
+.av .kig .mstory{max-width:300px;margin-left:auto;margin-right:auto}
+.av .kig .mock .adhd{padding:8px 12px}
+.av .kig .mock .adtext{padding:0 12px 10px;white-space:pre-line}
+.ptog{display:flex;margin:8px 12px 2px;border:1px solid var(--hair);border-radius:10px;overflow:hidden}
+.ptog button{flex:1;padding:7px 0;font-size:12.5px;color:var(--mid)}
+.ptog button.on{background:#111;color:#fff;font-weight:650}
+.av .mstory{margin-top:8px}
+.mstory .sz{position:absolute;left:0;right:0;z-index:2;pointer-events:none;background:repeating-linear-gradient(45deg,rgba(255,255,255,.16) 0 6px,transparent 6px 12px)}
+.mstory .sz.t{top:0;height:14%;border-bottom:1px dashed rgba(255,255,255,.75)}
+.mstory .sz.b{bottom:0;height:20%;border-top:1px dashed rgba(255,255,255,.75)}
+.mstory.rl .sz.b{height:35%}
+.mstory .szl{position:absolute;right:8px;top:calc(14% + 6px);z-index:3;font-size:10px;color:#fff;background:rgba(0,0,0,.55);padding:2px 7px;border-radius:6px;pointer-events:none}
+.asum{display:inline-flex;align-items:center;gap:5px;margin-top:9px;font-size:12px;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:6px 11px;text-align:left}
+.ksh .camp{margin:4px var(--pad) 12px}
+.ksh .tl{margin:14px var(--pad) 2px;font-size:11px;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.5px}
+.ksh .tn{margin:0 var(--pad);font-size:15px;font-weight:650}
+.ksh .ts{margin:3px var(--pad) 0;font-size:13px;color:var(--mid);line-height:1.5}
+.ksh .setlink{margin:8px var(--pad) 0;font-size:13px;color:var(--c);text-decoration:underline;text-underline-offset:2px}
+.ksh .settalk{margin:6px 0 0}
+.kbar .ab{margin-top:8px}
+.kbar .ab button{width:100%;border-radius:12px;padding:12px 10px;font-size:14px;font-weight:700;background:#111;color:#fff}
+.kbar .ab button.ask{background:var(--ok)}
+.kbar .ab small{display:block;font-weight:400;font-size:11.5px;opacity:.8}
+.kbar.hasall .b button{padding:10px;font-size:13.5px}
+.kbar.hasall .b .k{background:#fff;color:var(--ink);border:1px solid #dcd8d6}
+
+/* ================= Gaya Editorial (18 Des) — Konten & Ads Preview =================
+   Referensi Magnific: serif besar + label kapital renggang, hitam-putih, sudut tegas. */
+@font-face{font-family:"UbahSerif";src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"UbahSerif";src:url(fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:"UbahSans";src:url(fonts/jost-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"UbahSans";src:url(fonts/jost-latin-500-normal.woff2) format("woff2");font-weight:500 700;font-display:swap}
+body:has(.kv){background:#fff}
+.kv{--ink:#0e0e0e;--mid:#555;--soft:#8a8a8a;--hair:#e8e8e8;--ok:#0e0e0e;--new:#0e0e0e;
+  font-family:"UbahSans",-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff;max-width:520px !important}
+.kv .mc,.kv .igdt{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:500}
+.kv .ico{width:14px;height:14px;display:inline-block;vertical-align:-2px;flex:none}
+/* sampul */
+.kv .cov h1{font-family:"UbahSerif",Georgia,serif;font-weight:500;font-size:40px;line-height:1;letter-spacing:-.3px}
+.kv .cov h1 em{font-style:italic}
+.kv .cov .k,.kv .cov.ph .k,.kv .cov.ad .k{background:none !important;color:inherit !important;padding:0 !important;border-radius:0 !important;
+  font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;opacity:.85;margin:0}
+.kv .cov .per{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.8;margin-top:10px}
+.kv .cov .cname{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:500}
+.kv .asum{background:none;border:0;border-bottom:1px solid rgba(255,255,255,.55);border-radius:0;padding:0 0 3px;margin-top:12px;
+  font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
+/* progres */
+.kv .pbar{background:#fff !important;border-bottom:1px solid var(--hair)}
+.kv .pbar .pin{padding:12px var(--pad) 11px;gap:14px}
+.kv .trk{height:1px !important;border-radius:0 !important;background:var(--hair) !important;order:3;position:absolute;left:var(--pad);right:var(--pad);bottom:0}
+.kv .trk i{background:#0e0e0e !important;border-radius:0 !important;height:2px !important;margin-top:-.5px}
+.kv .pbar .pin{position:relative}
+.kv .pbar .n{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);flex:1}
+.kv .pbar .n b{font-weight:500}
+.kv .jump{border:0 !important;background:none !important;padding:0 !important;border-radius:0 !important;font-size:10.5px !important;letter-spacing:.16em;text-transform:uppercase;color:var(--soft) !important;font-weight:500 !important}
+.kv .kdl{padding:10px var(--pad);border-bottom:1px solid var(--hair);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--soft);line-height:1.6}
+.kv .kdl b{color:var(--ink);font-weight:500}
+.kv .kdl.late b{color:#b3261e}
+.kv .banner{background:#fff !important;color:var(--mid) !important;border:0;border-bottom:1px solid var(--hair);font-size:12.5px}
+.kv .notice{margin:0;border-radius:0;background:#fff;border-bottom:1px solid var(--hair);padding:11px var(--pad);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink);text-align:left;width:100%}
+.kv .notice u{text-decoration:none;border-bottom:1px solid currentColor}
+/* tab & filter */
+.kv .ktabs{gap:20px}
+.kv .ktabs button{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:#9a9a9a;border-bottom-width:1.5px}
+.kv .ktabs button.on{color:var(--ink)}
+.kv .kchips{gap:20px;padding:12px var(--pad) 0;border-bottom:1px solid var(--hair)}
+.kv .kchips button{border:0;border-radius:0;background:none;padding:0 0 10px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#9a9a9a;font-weight:500;border-bottom:1.5px solid transparent}
+.kv .kchips button.on{background:none;color:var(--ink);border-bottom-color:var(--ink);font-weight:500}
+/* kartu */
+.kv .card.ck.kig{margin:0;border-top:0;border-bottom:1px solid var(--hair);padding-bottom:6px}
+.kv .tag{background:none !important;padding:0;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--ink) !important;display:inline-flex;gap:4px;align-items:center}
+.kv .tag.sent,.kv .tag.wait{color:var(--soft) !important}
+.kv .igh .av{box-shadow:none}
+.kv .kname{padding:2px 14px 12px;font-family:"UbahSerif",Georgia,serif;font-size:22px;line-height:1.1;color:var(--ink)}
+.kv .kname i{display:block;font-family:"UbahSans",sans-serif;font-style:normal;font-size:10px;letter-spacing:.16em;color:var(--soft);margin:0 0 4px}
+.kv .kname b{font-weight:500}
+.kv .ahd2 .tg{font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+.kv .revnote{background:none;border-left:1px solid var(--ink);border-radius:0;font-size:13px}
+.kv .revnote em{color:var(--soft);font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
+.kv .igcap{font-size:13.5px}
+.kv .igdt{color:var(--soft);font-size:10px}
+.kv .ofile{background:none;border:0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);border-radius:0;padding:10px 0;margin:10px 14px 0}
+.kv .ofile .ic{border:0;background:none;width:20px;height:20px}
+.kv .ofile .x b{font-size:12.5px;font-weight:500}
+.kv .ofile .go{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);font-weight:500}
+.kv .ond2{border:0;border-top:1px solid var(--hair);border-radius:0;padding:10px 0}
+.kv .ond2 summary{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
+.kv .live{color:var(--ink);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid currentColor}
+.kv .mine .h{font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:500}
+.kv .mine .m{background:none;border:0;border-left:1px solid var(--ink);border-radius:0;padding:4px 0 4px 12px}
+.kv .m .sl{color:var(--soft);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.kv .m .pin2{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.kv .mine .m .ed{color:var(--ink);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase}
+.kv .old{border:0;border-top:1px solid var(--hair);border-radius:0}
+.kv .old summary{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;padding:10px 0}
+.kv .old summary::after{color:var(--ink)}
+.kv .kst{font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--soft)}
+.kv .kst b{color:var(--ink);font-weight:500}
+.kv .kcm{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);border-bottom:1px solid var(--hair);padding-bottom:2px}
+.kv .rcov{border-radius:0;border-left:0;border-right:0;width:calc(100% - 28px);margin:10px 14px 0;padding:8px 0}
+.kv .rcov img{border-radius:0}
+.kv .rcov em{background:none;color:var(--ink);border:1px solid var(--ink);border-radius:0;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase}
+.kv .mdots{gap:5px}.kv .mdots i{width:14px !important;height:1.5px !important;border-radius:0 !important}
+.kv .mdots i[style]{background:#0e0e0e !important}
+.kv .igc .mcount,.kv .igr .ov2.t{border-radius:0;font-size:10px;letter-spacing:.12em}
+.kv .kgrid .ok{background:none;color:#fff;width:auto;height:auto}
+.kv .kgrid-h{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase}
+/* bar & lembar */
+.kv .kbar{border-top:1px solid var(--ink);box-shadow:none}
+.kv .kbar .t{font-size:10px;letter-spacing:.15em;text-transform:uppercase}
+.kv .kbar .t b{font-weight:500}
+.kv .kbar .t button{color:var(--ink);font-size:10px;letter-spacing:.15em;text-transform:uppercase;font-weight:500}
+.kv .kbar .b button,.kv .kbar .ab button{border-radius:0;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;padding:14px 8px}
+.kv .kbar .k,.kv .kbar .ab button{background:#0e0e0e;color:#fff}
+.kv .kbar .o{border:1px solid #0e0e0e;background:#fff}
+.kv .kbar .ab button.ask{background:#0e0e0e;outline:2px solid #0e0e0e;outline-offset:2px}
+.kv .kbar .ab small{letter-spacing:.06em;text-transform:none;opacity:.7}
+.kv .kbar .q{font-size:12.5px}
+.kv .kbar .q b{font-family:"UbahSerif",Georgia,serif;font-size:20px;font-weight:500}
+.kv .kbar .okl{font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink);font-weight:500}
+.kv .kbar .okl span{letter-spacing:.06em;text-transform:none}
+.kv .ksh .bg{background:rgba(255,255,255,.6)}
+.kv .ksh .in{border-radius:0;border-top:1px solid #0e0e0e;box-shadow:0 -12px 40px rgba(0,0,0,.12)}
+.kv .ksh .gr{display:none}
+.kv .ksh .hd{padding-top:8px}
+.kv .ksh .hd h3{font-family:"UbahSerif",Georgia,serif;font-size:26px;font-weight:500}
+.kv .ksh .hd h3 span{font-family:"UbahSans",sans-serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase;margin-top:2px}
+.kv .ksh .hd button{font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--soft)}
+.kv .chips{gap:16px;border-bottom:1px solid var(--hair);margin:0 var(--pad) 10px !important;padding:0 !important;flex-wrap:wrap}
+.kv .chips button{border:0;border-radius:0;background:none;padding:6px 0 9px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#9a9a9a;border-bottom:1.5px solid transparent}
+.kv .chips button.on{color:var(--ink);border-bottom-color:var(--ink);font-weight:500}
+.kv .kpin{border-radius:0}
+.kv .kph{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase}
+.kv .kph b{font-weight:500}
+.kv .kph button{color:var(--ink);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase}
+.kv .box{border:0;border-bottom:1px solid #0e0e0e;border-radius:0;background:none;padding:6px 0 10px}
+.kv .box:focus-within{background:none}
+.kv .box textarea{font-size:16px}
+.kv .ab{border-radius:0;border:0;padding:4px 0;color:var(--ink);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;font-weight:500;display:inline-flex;gap:6px;align-items:center;background:none}
+.kv .abtn{gap:18px}
+.kv .send{border-radius:0;background:#bdbdbd;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;padding:10px 16px}
+.kv .send.live{background:#0e0e0e}
+.kv .kwho{margin:10px var(--pad) 0;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.kv .kwho button{color:var(--ink);border-bottom:1px solid currentColor;font-size:10px;letter-spacing:.14em;text-transform:uppercase;margin-left:6px}
+.kv .ptog{border:1px solid #0e0e0e;border-radius:0;margin:10px 14px 4px}
+.kv .ptog button{font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:var(--ink)}
+.kv .ptog button.on{background:#0e0e0e;color:#fff}
+.kv .mstory{border-radius:0}
+.kv .adfoot .cta{border-radius:0;background:none;border:1px solid #0e0e0e;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:500}
+.kv .igtag{background:none;border:1px solid var(--ink);border-radius:0;color:var(--ink);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase}
+.kv .ksh .camp{background:none;border:0;padding:0;margin:0 var(--pad)}
+.kv .ksh .camp .ct{display:none}
+.kv .ksh .camp .cg{display:block;border-top:1px solid var(--hair)}
+.kv .ksh .camp .cg > div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 0;border-bottom:1px solid var(--hair);background:none;border-radius:0;margin:0}
+.kv .ksh .camp .cg span{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--soft)}
+.kv .ksh .camp .cg b{font-size:14px;font-weight:500;text-align:right}
+.kv .ksh .camp .cg small{display:none}
+.kv .ksh .camp .cnote{font-size:12px;color:var(--soft);margin-top:10px}
+.kv .ksh .tl{font-size:10px;letter-spacing:.16em}
+.kv .ksh .tn{font-family:"UbahSerif",Georgia,serif;font-size:22px;font-weight:500}
+.kv .ksh .setlink{color:var(--ink);text-decoration:none;border-bottom:1px solid currentColor;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase}
+/* penutup */
+.kv .end{padding:20px var(--pad) 26px}
+.kv .fine{border-top:0;margin:0;padding:0;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
 </style>
 </head>
 <body>
@@ -1052,6 +1351,8 @@ var sending = {};
 var cache = {};                   // html terakhir tiap bagian, supaya yang tidak berubah tidak digambar ulang
 var pendingRender = false;
 var nameThen = null;
+var aPlace = {}, aPart = {}, kSum = false;
+var kTab = "post", kFilter = "all", kActive = "", kSay = "", storyAt = {}, kScrollBound = false;
 
 /* ---------- alat bantu ---------- */
 function esc(s){
@@ -1374,11 +1675,13 @@ function send(itemId, kind, text, extra, okMsg){
       lsSet("ubahpv_mine_" + token, Object.keys(mine).join(","));
       delete drafts[itemId]; delete slideOn[itemId]; delete pend[itemId]; delete plink[itemId]; delete pinAt[itemId];
       if(isWeb()) delete saying[itemId];
+      if(isKV() && kSay === itemId){ kSay = ""; delete aPart[itemId]; }
     }
     if(kind === "edit") editing = null;
     if(kind === "approve"){ delete reopened[itemId]; delete saying[itemId];
       if(isWeb()){ var wp = webPageOfItem(itemId); if(wp) delete reopened[wp.key]; }
-      if(isCompro()) setTimeout(function(){ webNextAfter(itemId); }, 350); }
+      if(isCompro()) setTimeout(function(){ webNextAfter(itemId); }, 350);
+      if(isKV()) setTimeout(function(){ kNextAfter(itemId); }, 450); }
     delete asking[itemId];
     toast(okMsg || "Terkirim.");
   }).catch(function(e){
@@ -1423,6 +1726,29 @@ function act(a, id, n, el){
   if(a === "zoom"){ openZoom(id, Number(n) || 0); return; }
   var it = id ? itemById(id) : null;
   if(isWeb() && (a === "goto" || a === "wtab" || a === "pin" || a === "unpin" || a === "wsay" || a === "wfold" || a === "wunfold" || a === "capprove" || a === "wcheck")){ webAct(a, id, n, el); return; }
+  if(isAdsP()){
+    if(a === "aplace"){ aPlace[id] = /^(feed|story|reels)$/.test(n) ? n : "feed"; playing[id] && delete playing[id]; render(true); return; }
+    if(a === "apart"){ aPart[id] = /^(img|teks|judul)$/.test(n) ? n : ""; slideOn[id] = 0; delete pinAt[id]; render(true); return; }
+    if(a === "adsum"){ kSum = true; kSay = ""; render(true); return; }
+    if(a === "kfilter"){ kFilter = n && setOf(n) ? n : "all"; kActive = ""; delete askAll[n]; render(true); var a0 = kItems()[0]; if(a0) act("goto", a0.id); return; }
+    if(a === "slide"){ aPart[id] = ""; }
+  }
+  if(isKV()){
+    if(a === "ktab"){ kTab = n === "grid" ? "grid" : "post"; render(true);
+      if(kTab === "post"){ var pn = kPending()[0]; if(pn) kNextAfter(kActive, true); } else window.scrollTo(0, 0); return; }
+    if(a === "kfilter"){ kFilter = /^(feed|reels|story)$/.test(n) ? n : "all"; kActive = ""; render(true); var f0 = kItems()[0]; if(f0) act("goto", f0.id); return; }
+    if(a === "kopen"){ kTab = "post"; if(it && !kVisible(it)) kFilter = "all"; kActive = id; render(true); act("goto", id); return; }
+    if(a === "sprev" || a === "snext"){ var fr = (images[it && it.imagesDoc] || []).length;
+      storyAt[id] = Math.max(0, Math.min(fr - 1, (storyAt[id] || 0) + (a === "snext" ? 1 : -1))); render(true); return; }
+    if(a === "ksay"){ if(!it || approvalOf(it) || !isOpen()) return; kSay = id; kSum = false; kActive = id; delete asking[id];
+      if(!(drafts[id] || "").trim()){ var cs = kCurSlide(it); slideOn[id] = cs; delete pinAt[id]; }
+      render(true); return; }
+    if(a === "ksclose"){ kSay = ""; kSum = false; render(true); return; }
+    if(a === "pin"){ if(!isOpen() || !el || !el.__pin || !it || approvalOf(it)) return; pinAt[id] = el.__pin; render(true); return; }
+    if(a === "unpin"){ delete pinAt[id]; render(true); return; }
+    if(a === "next"){ kNextAfter(id || kActive); return; }
+    if(a === "slide"){ delete pinAt[id]; }
+  }
   if(a === "goto"){
     // Iklan di bab yang terlipat dibuka dulu, baru digulir ke sana.
     var t = document.getElementById("k_" + id);
@@ -1474,6 +1800,7 @@ function act(a, id, n, el){
   }
   else if(a === "send"){
     var text = (drafts[id] || "").trim(), pics = (pend[id] || []).slice(), lk = safeUrl(plink[id] || "");
+    if(isAdsP() && text && (aPart[id] === "teks" || aPart[id] === "judul")) text = (aPart[id] === "teks" ? "Teks iklan: " : "Judul & tombol: ") + text;
     if((plink[id] || "").trim() && !lk){ toast("Link harus diawali https://"); return; }
     if(!text && !pics.length && !lk) return;
     var pn = pinAt[id] || null;
@@ -1529,6 +1856,312 @@ function act(a, id, n, el){
   else if(a === "ovclose"){ if(el && el === window.__ovTarget) closeSheet(); }
 }
 
+/* ---------- Konten Preview bingkai Instagram (18 Des) ---------- */
+var KICO = {
+  chk:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  dir:'<path d="M3 6h7l2 2h9v11H3z"/>',
+  cam:'<path d="M4 7h4l2-2h4l2 2h4v12H4zM12 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/>',
+  lnk:'<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/>',
+  pin:'<path d="M12 21s-6-5.5-6-10.5a6 6 0 0 1 12 0C18 15.5 12 21 12 21zM12 12.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4"/>'
+};
+function kIco(n){ return '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (KICO[n] || "") + '</svg>'; }
+function isKonten(){ return !!doc && !isAds() && !isWeb() && !isProof() && !isAdsRpt(); }
+function isAdsP(){ return !!doc && isAds() && !isSwap() && !isAdsRpt(); }
+function isKV(){ return isKonten() || isAdsP(); }
+function setOf(sid){ var s = null; (doc.adSets || []).forEach(function(x){ if(x.id === sid) s = x; }); return s; }
+function aHeadHtml(it){
+  var s = stateOf(it), n = (doc.items || []).length, st = setOf(setIdOf(it));
+  var tag = s === "approved" ? '<span class="tag ok">' + kIco("chk") + 'Disetujui</span>'
+    : s === "new" ? '<span class="tag new">Diperbarui</span>'
+    : s === "sent" ? '<span class="tag sent">' + openComments(it).length + ' komentar</span>' : '';
+  var h = '<div class="ahd2"><span class="tg">' + ((doc.adSets || []).length > 1 && st ? 'Target: ' + esc(st.name || "") : 'Iklan ' + (indexOf(it) + 1) + ' dari ' + n) + '</span>' + tag + '</div>' +
+    '<div class="kname"><i>' + kNum(indexOf(it) + 1) + ' / ' + kNum(n) + '</i><b>' + esc(nameOf(it, indexOf(it))) + '</b>' +
+    (it.adSource === "boost" ? ' <span class="igtag">Postingan IG</span>' : '') + '</div>';
+  if(it.revisedAt && String(it.revNote || "").trim()){
+    h += '<div class="revnote"><em>Yang diubah, ' + esc(fmtShort(it.revisedAt)) + '</em>' + esc(it.revNote) + '</div>';
+  }
+  return h;
+}
+function aPlaces(it){
+  var s = setOf(setIdOf(it)), pl = (s && s.placements) || [], out = ["feed"];
+  if(pl.some(function(p){ return /stor|status/i.test(p); })) out.push("story");
+  if(pl.some(function(p){ return /reels/i.test(p); })) out.push("reels");
+  return out;
+}
+function aHeadExtra(items){
+  var sets = (doc.adSets || []).filter(function(st){ return items.some(function(it){ return setIdOf(it) === st.id; }); });
+  if(sets.length < 2) return "";
+  return '<div class="kchips"><button class="' + (kFilter === "all" ? "on" : "") + '" data-a="kfilter" data-n="all">Semua ' + items.length + '</button>' +
+    sets.map(function(st){ var c = items.filter(function(it){ return setIdOf(it) === st.id; }).length;
+      return '<button class="' + (kFilter === st.id ? "on" : "") + '" data-a="kfilter" data-n="' + esc(st.id) + '">' + esc(st.name || "Target") + ' (' + c + ')</button>'; }).join("") + '</div>';
+}
+function sumSheetHtml(){
+  var gl = adGroups(), h = campaignC(doc.campaign || {});
+  gl.forEach(function(g, gi){ if(g.set) h += targetHtml(g, gi, gl.filter(function(x){ return x.set; }).length); });
+  return '<div class="ksh"><div class="bg" data-a="ksclose"></div><div class="in" role="dialog" aria-modal="true" aria-label="Ringkasan campaign">' +
+    '<div class="gr"></div><div class="hd"><h3>Ringkasan campaign<span>' + esc(doc.period || "") + '</span></h3><button data-a="ksclose">Tutup</button></div>' + h +
+    '<div style="height:10px"></div></div></div>';
+}
+function kType(it){
+  var f = String(it.format || "");
+  if(/stor/i.test(f)) return "story";
+  if(safeId(it.videoId) || /reel|video/i.test(f)) return "reels";
+  if(/carousel/i.test(f) && (images[it.imagesDoc] || []).length > 1) return "carousel";
+  return "feed";
+}
+// Judul sampul: nama bulan dimiringkan, gaya editorial ("Konten <i>Januari</i> 2027").
+function kTitle(t){
+  var e = esc(t), re = /(Januari|Februari|Maret|April|Mei|Juni|Juli|Agustus|September|Oktober|November|Desember)/;
+  return re.test(e) ? e.replace(re, "<em>$1</em>") : e;
+}
+function kNum(n){ return n < 10 ? "0" + n : String(n); }
+function kGroup(it){ var t = kType(it); return t === "carousel" ? "feed" : t; }
+function igHandle(){
+  var h = String((doc && doc.igHandle) || "").replace(/^@+/, "").replace(/\s+/g, "").slice(0, 40);
+  return h || String((doc && doc.client) || "");
+}
+function kAvatar(){
+  var b = doc.brand || {}, logo = safeImg(b.logo);
+  if(logo) return '<span class="av' + (b.logoTone === "dark" ? "" : " br") + '"><img src="' + logo + '" alt=""></span>';
+  return '<span class="av">' + esc(String(doc.client || "?").trim().slice(0, 1).toUpperCase()) + '</span>';
+}
+function kVisible(it){
+  if(isAdsP()) return kFilter === "all" || setIdOf(it) === kFilter;
+  if(kTab !== "post") return false;
+  return kFilter === "all" || kGroup(it) === kFilter;
+}
+function kItems(){ return (doc.items || []).filter(kVisible); }
+function kHeadHtml(it){
+  var s = stateOf(it), n = (doc.items || []).length, t = kType(it), imgs = images[it.imagesDoc] || [];
+  var fmt = t === "story" ? "Story" + (imgs.length > 1 && !safeId(it.videoId) ? " · " + imgs.length + " frame" : "")
+    : t === "reels" ? "Reels" : t === "carousel" ? "Carousel · " + imgs.length + " slide" : (it.format || "Feed");
+  var tag = s === "approved" ? '<span class="tag ok">' + kIco("chk") + 'Disetujui</span>'
+    : s === "new" ? '<span class="tag new">Diperbarui</span>'
+    : s === "sent" ? '<span class="tag sent">' + openComments(it).length + ' komentar</span>' : '';
+  var h = '<div class="igh">' + kAvatar() + '<div class="who"><b>' + esc(igHandle()) + '</b><span>' + esc(fmt) +
+    ' · ' + (it.postingDate ? "tayang " + esc(fmtShort(it.postingDate)) : "jadwal menyusul") + '</span></div>' + tag + '</div>' +
+    '<div class="kname"><i>' + kNum(indexOf(it) + 1) + ' / ' + kNum(n) + '</i><b>' + esc(nameOf(it, indexOf(it))) + '</b></div>';
+  if(it.revisedAt && String(it.revNote || "").trim()){
+    h += '<div class="revnote"><em>Yang diubah, ' + esc(fmtShort(it.revisedAt)) + '</em>' + esc(it.revNote) + '</div>';
+  }
+  return h;
+}
+function kVideo(it, poster){
+  var vid = safeId(it.videoId);
+  if(playing[it.id]) return '<div class="vt"><iframe src="https://drive.google.com/file/d/' + vid + '/preview" allow="autoplay" allowfullscreen></iframe></div>';
+  return '<button class="vt" data-a="play" data-id="' + esc(it.id) + '" aria-label="Putar video">' +
+    '<img src="https://drive.google.com/thumbnail?id=' + vid + '&sz=w720" alt="" data-fb="' + esc(poster || "") + '" data-fbimg="1">' +
+    '<span class="pl"><b><i></i></b><em>Ketuk untuk memutar</em></span></button>';
+}
+function kMediaHtml(it){
+  var imgs = images[it.imagesDoc] || [], vid = safeId(it.videoId), t = kType(it), id = esc(it.id), h = "";
+  if(t === "story"){
+    if(vid){
+      h += '<div class="igs">' + kVideo(it, imgs[0]) + '</div>';
+    } else if(imgs.length){
+      var k = Math.min(storyAt[it.id] || 0, imgs.length - 1);
+      h += '<div class="igs"><div class="sbars">' + imgs.map(function(_, i){ return '<i class="' + (i <= k ? "on" : "") + '"></i>'; }).join("") + '</div>' +
+        '<div class="shd">' + kAvatar() + esc(igHandle()) + '</div>' +
+        '<img class="fr" src="' + esc(imgs[k]) + '" alt="Frame ' + (k + 1) + '">' +
+        (imgs.length > 1 ? '<button class="tp l" data-a="sprev" data-id="' + id + '" aria-label="Frame sebelumnya"></button>' +
+          '<button class="tp r" data-a="snext" data-id="' + id + '" aria-label="Frame berikutnya"></button>' : '') +
+        '<div class="sfoot">Kirim pesan…</div></div>' +
+        (imgs.length > 1 ? '<div class="kfr">Frame ' + (k + 1) + ' dari ' + imgs.length + ' · ketuk kiri/kanan untuk pindah</div>' : '');
+    }
+  } else if(t === "reels"){
+    h += '<div class="igr">' + (vid ? kVideo(it, imgs[1] || imgs[0])
+        : imgs.length ? '<img src="' + esc(imgs[0]) + '" alt=""><div class="nov" style="align-items:flex-end;padding-bottom:60px">Videonya dibuka lewat tombol file asli di bawah.</div>'
+        : '<div class="nov">Video belum tersedia di halaman ini.</div>') +
+      (playing[it.id] ? '' : '<div class="ov2 t">▶ Reels</div><div class="ov2 s">♡<br>○<br>➤</div><div class="ov2 b"><b>' + esc(igHandle()) + '</b></div>') + '</div>';
+    if(vid && imgs.length){
+      h += '<button class="rcov" data-a="zoom" data-id="' + esc(it.imagesDoc) + '" data-n="0"><img src="' + esc(imgs[0]) + '" alt="">' +
+        '<span><b>Cover Reels</b>Yang tampil di grid profil. Ketuk untuk melihat besar.</span>' + (revPart(it, "cover") ? '<em>Diperbarui</em>' : '') + '</button>';
+    }
+  } else if(t === "carousel"){
+    h += '<div class="igc"><div class="mcar">' + imgs.map(function(src, i){
+      return '<img src="' + esc(src) + '" alt="Slide ' + (i + 1) + '" loading="lazy" data-a="zoom" data-id="' + esc(it.imagesDoc) + '" data-n="' + i + '">'; }).join("") +
+      '</div><span class="mcount">1/' + imgs.length + '</span></div><div class="mdots">' +
+      imgs.map(function(_, i){ return '<i' + (i === 0 ? ' style="background:var(--c)"' : '') + '></i>'; }).join("") + '</div>';
+  } else if(imgs.length){
+    h += '<div class="igf"><img src="' + esc(imgs[0]) + '" alt="" loading="lazy" data-a="zoom" data-id="' + esc(it.imagesDoc) + '" data-n="0"></div>';
+  }
+  if(!h) h += '<div class="nomedia">Gambar pratinjaunya belum tersedia di halaman ini.' + (folderList(it).length ? ' Buka file aslinya lewat tombol di bawah.' : '') + '</div>';
+  var fl = folderList(it), rl = t === "reels" || (t === "story" && vid);
+  fl.forEach(function(f){
+    var tt = (rl ? "Tonton video asli" : "Lihat file asli") + (fl.length > 1 && f.label ? ": " + f.label : "");
+    h += '<a class="ofile" href="' + esc(f.url) + '" target="_blank" rel="noopener noreferrer"><span class="ic">' + kIco("dir") + '</span>' +
+      '<span class="x"><b>' + esc(tt) + '</b>' + (rl ? "Kualitas penuh di Google Drive." : "Gambar di halaman ini hanya preview, sudah diperkecil.") + '</span><span class="go">Buka ↗</span></a>';
+  });
+  return h;
+}
+// Caption tampil penuh (keputusan 18 Des): klien sedang menyetujui caption, bagian bawah
+// yang terpotong gampang terlewat.
+function kTextHtml(it){
+  var h = "", cap = String(it.caption || "");
+  if(cap.trim()) h += '<div class="igcap"><b>' + esc(igHandle()) + '</b>' + esc(cap) + '</div>';
+  if(it.postingDate) h += '<div class="igdt">' + esc(fmtDate(it.postingDate)) + '</div>';
+  if(String(it.onDesignText || "").trim()){
+    h += '<details class="ond2"><summary>Tulisan di dalam ' + (safeId(it.videoId) ? "video" : "desain") +
+      ' <span>ketuk untuk cek ejaan</span></summary><div>' + esc(it.onDesignText) + '</div></details>';
+  }
+  if(safeUrl(it.livePostLink)) h += '<a class="live" href="' + esc(safeUrl(it.livePostLink)) + '" target="_blank" rel="noopener noreferrer">Lihat postingannya ↗</a>';
+  return h;
+}
+function kTalkHtml(it){
+  var ap = approvalOf(it), h = commentsHtml(it, !!ap);
+  if(ap){
+    h += '<div class="kst">✓ <b>Disetujui</b> ' + esc(ap.picName || "") + ', ' + esc(fmtWhen(ap.at)) + '.' +
+      (it.processedAt ? (isAdsP() ? ' Sudah diproses tim untuk ditayangkan.' : ' Sudah diproses tim untuk dijadwalkan.') : '') + '</div>';
+  } else {
+    h += '<div class="pronly pst2">Status: belum disetujui' + (openComments(it).length ? ' · ada komentar' : '') + '</div>';
+    if(isOpen() && !openComments(it).length) h += '<button class="kcm" data-a="ksay" data-id="' + esc(it.id) + '">Tambahkan komentar…</button>';
+    else h += '<div style="height:12px"></div>';
+  }
+  return h;
+}
+function kHeadExtra(items){
+  var c = { feed: 0, reels: 0, story: 0 };
+  items.forEach(function(it){ c[kGroup(it)]++; });
+  var gridIco = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4zM4 10h16M4 15h16M10 4v16M15 4v16"/></svg>';
+  var postIco = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v14H4zM4 15l5-4 4 3 3-2 4 3"/></svg>';
+  var h = '<div class="ktabs"><button class="' + (kTab === "post" ? "on" : "") + '" data-a="ktab" data-n="post">' + postIco + 'Post</button>' +
+    '<button class="' + (kTab === "grid" ? "on" : "") + '" data-a="ktab" data-n="grid">' + gridIco + 'Grid</button></div>';
+  var kinds = ["feed", "reels", "story"].filter(function(k){ return c[k]; });
+  if(kTab === "post" && kinds.length > 1){
+    var lab = { feed: "Feed", reels: "Reels", story: "Stories" };
+    h += '<div class="kchips"><button class="' + (kFilter === "all" ? "on" : "") + '" data-a="kfilter" data-n="all">Semua ' + items.length + '</button>' +
+      kinds.map(function(k){ return '<button class="' + (kFilter === k ? "on" : "") + '" data-a="kfilter" data-n="' + k + '">' + lab[k] + ' ' + c[k] + '</button>'; }).join("") + '</div>';
+  }
+  return h;
+}
+function kGridHtml(items){
+  if(kTab !== "grid") return "";
+  var list = items.filter(function(it){ return kType(it) !== "story"; }).slice().sort(function(a, b){
+    var x = String(a.postingDate || ""), y = String(b.postingDate || "");
+    if(!x && !y) return 0; if(!x) return 1; if(!y) return -1; return y.localeCompare(x);
+  });
+  if(!list.length) return '<div class="kgrid-e">Belum ada Feed atau Reels di halaman ini.</div>';
+  return '<div class="kgrid-h">Susunan feed sesuai jadwal tayang, yang terbaru di kiri atas. Hanya Feed dan Reels di link ini. Ketuk untuk membuka.</div><div class="kgrid">' +
+    list.map(function(it){
+      var img = (images[it.imagesDoc] || [])[0], t = kType(it), vid = safeId(it.videoId);
+      var src = img || (vid ? "https://drive.google.com/thumbnail?id=" + vid + "&sz=w400" : "");
+      return '<button data-a="kopen" data-id="' + esc(it.id) + '">' + (src ? '<img src="' + esc(src) + '" alt="">' : '<span class="nimg">' + esc(nameOf(it, indexOf(it))) + '</span>') +
+        (approvalOf(it) ? '<span class="ok">✓</span>' : '') + (it.postingDate ? '<em>' + esc(fmtShort(it.postingDate)) + '</em>' : '') +
+        (t === "reels" ? '<u>▶</u>' : t === "carousel" ? '<u>❐</u>' : '') + '</button>';
+    }).join("") + '</div>';
+}
+function kPending(){ return (doc.items || []).filter(function(it){ return !approvalOf(it); }); }
+function kBarHtml(items){
+  if(!isOpen() || !items.length) return "";
+  var pend = kPending();
+  if(kTab === "grid"){
+    return '<div class="kbar"><div class="in"><div class="t"><span>' + (pend.length ? '<b>' + pend.length + '</b> belum ditanggapi' : 'Semua konten sudah disetujui ✓') + '</span></div>' +
+      '<div class="b"><button class="k" data-a="ktab" data-n="post">' + (pend.length ? "Lihat yang belum" : "Kembali ke daftar") + '</button></div></div></div>';
+  }
+  var vis = kItems(); if(!vis.length) return "";
+  var it = itemById(kActive); if(!it || !kVisible(it)) it = vis[0];
+  var ads = isAdsP(), allB = "";
+  if(ads && kFilter !== "all" && setOf(kFilter)){
+    var todo = (doc.items || []).filter(function(x){ return setIdOf(x) === kFilter && !approvalOf(x); });
+    if(todo.length || !setApproval(kFilter)){
+      var sk = "set_" + kFilter;
+      allB = '<div class="ab"><button class="' + (askAll[kFilter] ? "ask" : "") + '" data-a="approveall" data-id="' + esc(kFilter) + '"' + (sending[sk] ? " disabled" : "") + '>' +
+        (askAll[kFilter] ? "Yakin? Ketuk sekali lagi" : "Setujui semua di target ini" + (todo.length ? " (" + todo.length + ")" : "")) +
+        '<small>' + esc((setOf(kFilter).name || "Target") + " · " + (doc.items || []).filter(function(x){ return setIdOf(x) === kFilter; }).length + " iklan, berikut targetnya") + '</small></button></div>';
+    }
+  }
+  var id = esc(it.id), ap = approvalOf(it), n = items.length, open = openComments(it);
+  var others = pend.filter(function(x){ return x.id !== it.id; }).length;
+  var h = '<div class="kbar"><div class="in"><div class="t"><span><b>' + (indexOf(it) + 1) + '</b> / ' + n + ' · ' + esc(nameOf(it, indexOf(it))) + '</span>' +
+    (others ? '<button data-a="next" data-id="' + id + '">Lihat yang belum ›</button>' : (!pend.length ? '<span>Semua disetujui ✓</span>' : '')) + '</div>';
+  if(asking[it.id] && !ap){
+    h += '<div class="q"><b>Setujui ' + (ads ? "iklan" : "konten") + ' ini?</b>' + (ads ? 'Iklan ini kami siapkan untuk tayang sesuai jadwal campaign. ' : it.postingDate ? 'Tim kami siapkan untuk tayang ' + esc(fmtDate(it.postingDate)) + '. ' : 'Tim kami akan menjadwalkannya. ') +
+      'Masih bisa dibatalkan selama link berlaku.</div><div class="b"><button class="k" data-a="approve" data-id="' + id + '"' + (sending[it.id] ? " disabled" : "") + '>Ya, setujui</button>' +
+      '<button class="o" data-a="approvecancel" data-id="' + id + '">Batal</button></div>';
+  } else if(ap){
+    h += '<div class="b"><div class="okl">✓ Disetujui<span>' + esc(ap.picName || "") + ', ' + esc(fmtShort(ap.at)) + '</span></div>' +
+      (!it.processedAt ? '<button class="o" data-a="cancel" data-id="' + id + '"' + (sending[it.id] ? " disabled" : "") + '>Batalkan</button>' : '') + '</div>';
+  } else {
+    h += '<div class="b"><button class="k" data-a="approve" data-id="' + id + '"' + (sending[it.id] ? " disabled" : "") + '>Setujui</button>' +
+      '<button class="o" data-a="ksay" data-id="' + id + '">Komentar' + (open.length ? ' (' + open.length + ')' : '') + '</button></div>';
+  }
+  h += allB;
+  return (allB ? h.replace('<div class="kbar">', '<div class="kbar hasall">') : h) + '</div></div>';
+}
+// Gambar yang bisa ditandai titiknya di lembar komentar: mengikuti slide/frame yang dipilih.
+function kPinImg(it){
+  var imgs = images[it.imagesDoc] || [], t = kType(it), sel = slideOn[it.id] || 0;
+  if(t === "reels") return sel === 2 || !imgs.length ? "" : (sel === 1 || !safeId(it.videoId) ? imgs[0] : "");
+  if(t === "carousel" || (t === "story" && !safeId(it.videoId))) return imgs[sel ? sel - 1 : 0] || "";
+  if(t === "story") return "";
+  return imgs[0] || "";
+}
+function kSheetHtml(){
+  var it = kSay ? itemById(kSay) : null;
+  if(!it || !isOpen() || approvalOf(it)) return "";
+  var id = esc(it.id), imgs = images[it.imagesDoc] || [], t = kType(it), sel = slideOn[it.id] || 0, chips = "";
+  if(isAdsP()){
+    var ap = aPart[it.id] || "", car = imgs.length > 1 && !safeId(it.videoId);
+    var cb = function(on, a, n, l){ return '<button class="' + (on ? "on" : "") + '" data-a="' + a + '" data-id="' + id + '" data-n="' + n + '">' + l + '</button>'; };
+    chips = '<div class="chips">' + cb(!ap && !sel, "apart", "", "Seluruh iklan") +
+      (car ? imgs.map(function(_, i){ return cb(!ap && sel === i + 1, "slide", i + 1, "Slide " + (i + 1)); }).join("") : cb(ap === "img", "apart", "img", safeId(it.videoId) ? "Video" : "Gambar")) +
+      cb(ap === "teks", "apart", "teks", "Teks iklan") + cb(ap === "judul", "apart", "judul", "Judul & tombol") + '</div>';
+  } else if(reelsParts(it)) chips = partChips(it, sel);
+  else if((t === "carousel" || t === "story") && imgs.length > 1 && !safeId(it.videoId)){
+    var w = t === "story" ? "Frame " : "Slide ";
+    chips = '<div class="chips"><button class="' + (sel ? "" : "on") + '" data-a="slide" data-id="' + id + '" data-n="0">Seluruh konten</button>' +
+      imgs.map(function(_, i){ return '<button class="' + (sel === i + 1 ? "on" : "") + '" data-a="slide" data-id="' + id + '" data-n="' + (i + 1) + '">' + w + (i + 1) + '</button>'; }).join("") + '</div>';
+  }
+  var img = isAdsP() ? ((aPart[it.id] === "teks" || aPart[it.id] === "judul" || safeId(it.videoId)) ? "" : (imgs[sel ? sel - 1 : 0] || "")) : kPinImg(it), pa = pinAt[it.id], pin = "";
+  if(img){
+    pin = '<div class="kpw"><div class="kpin" data-a="pin" data-id="' + id + '"><img src="' + esc(img) + '" alt="">' +
+      (pa ? '<span class="pt" style="left:' + (pa.x * 100).toFixed(1) + '%;top:' + (pa.y * 100).toFixed(1) + '%">1</span>' : '') + '</div></div>' +
+      (pa ? '<div class="kph"><b>Titik ditandai</b> ·<button data-a="unpin" data-id="' + id + '">hapus</button></div>'
+          : '<div class="kph">Ketuk gambar untuk menandai bagian yang dimaksud (boleh dilewati).</div>');
+  } else if(isAdsP() && (aPart[it.id] === "teks" || aPart[it.id] === "judul")){
+    pin = '<div class="kph">Tulis bagian ' + (aPart[it.id] === "teks" ? "teks iklan" : "judul atau tombol") + ' yang perlu diubah.</div>';
+  } else if(t === "reels" || safeId(it.videoId)){
+    pin = '<div class="kph">Untuk video, tulis menit dan detiknya, mis. <b>0:12</b>.</div>';
+  }
+  var open = openComments(it);
+  return '<div class="ksh"><div class="bg" data-a="ksclose"></div><div class="in" role="dialog" aria-modal="true" aria-label="Komentar">' +
+    '<div class="gr"></div><div class="hd"><h3>Komentar<span>' + esc(nameOf(it, indexOf(it))) + '</span></h3><button data-a="ksclose">Tutup</button></div>' +
+    chips + pin + (myName ? '<div class="kwho">Sebagai ' + esc(myName) + '<button data-a="rename">ganti</button></div>' : '') + sayHtml(it, open.length ? "Ada lagi yang perlu diubah? Tulis di sini." : it.revisedAt ? "Masih ada yang perlu diubah? Tulis di sini." : "Apa yang perlu diubah? Tulis di sini.", "") +
+    '</div></div>';
+}
+// Konten yang paling banyak terlihat di layar = yang ditanggapi lewat bar bawah.
+function kTrack(){
+  if(!isKonten() || kTab !== "post") return;
+  var vis = kItems(), cut = window.innerHeight * 0.42, pick = vis.length ? vis[0].id : "";
+  for(var i = 0; i < vis.length; i++){
+    var el = document.getElementById("k_" + vis[i].id); if(!el) continue;
+    if(el.getBoundingClientRect().top <= cut) pick = vis[i].id; else break;
+  }
+  if(pick !== kActive){ kActive = pick; setPart("p_bar", kBarHtml(doc.items || [])); }
+}
+function kNextAfter(fromId, includeSelf){
+  var items = doc.items || [], start = 0;
+  for(var i = 0; i < items.length; i++) if(items[i].id === fromId){ start = i; break; }
+  for(var j = includeSelf ? 0 : 1; j <= items.length; j++){
+    var it = items[(start + j) % items.length];
+    if(!approvalOf(it)){
+      if(!kVisible(it)){ kFilter = "all"; kTab = "post"; render(true); }
+      kActive = it.id; act("goto", it.id); setPart("p_bar", kBarHtml(items)); return;
+    }
+  }
+}
+// Slide/frame yang sedang dilihat ikut terbawa ke lembar komentar.
+function kCurSlide(it){
+  var t = kType(it), imgs = images[it.imagesDoc] || [];
+  if(t === "story" && imgs.length > 1 && !safeId(it.videoId)) return (storyAt[it.id] || 0) + 1;
+  if(t === "carousel"){
+    var card = document.getElementById("k_" + it.id), car = card && card.querySelector(".mcar");
+    if(car && car.clientWidth) return Math.round(car.scrollLeft / car.clientWidth) + 1;
+    return 1;
+  }
+  return 0;
+}
+
 /* ---------- penggambar ---------- */
 function typing(){
   var a = document.activeElement;
@@ -1576,7 +2209,9 @@ function render(force){
     // Tanpa ini, satu komentar masuk dari orang lain akan memuat ulang video yang
     // sedang diputar.
     var h = '<div id="p_head"></div>';
-    if(isAds()){
+    if(isAdsP()){
+      items.forEach(function(it){ h += cardShellC(it); });
+    } else if(isAds()){
       // Iklan disusun per target (ad set), satu kartu per iklan, sama seperti preview konten.
       // Ads Swap (9 Des): kalimat pembuka dulu, lalu pengganti satu per satu; Ringkasan dan
       // iklan yang tetap jalan di bawah, supaya yang perlu diputuskan klien langsung terlihat.
@@ -1590,11 +2225,13 @@ function render(force){
       });
       if(isSwap()) h += '<div id="p_camp"></div><div id="p_keep"></div>';
     } else {
+      h += '<div id="p_grid"></div>';
       items.forEach(function(it){ h += cardShellC(it); });
     }
     h += '<div id="p_end"></div>';
+    if(isKV()) h += '<div id="p_bar"></div><div id="p_sheet"></div>';
     root.innerHTML = h;
-    root.className = "wrap cm" + (isAds() ? " ads" : "");
+    root.className = "wrap cm" + (isAdsP() ? " ads kv av" : isAds() ? " ads" : " kv");
     cache = { __sig: sig };
   }
 
@@ -1608,6 +2245,16 @@ function render(force){
     if(isSwap()){ setPart("p_intro", swapIntroHtml(items)); setPart("p_keep", keptAllHtml(gl)); }
   }
   items.forEach(function(it){
+    if(isAdsP()){
+      var ca = document.getElementById("k_" + it.id);
+      if(ca) ca.className = "card ck kig" + (kVisible(it) ? "" : " khide");
+      setPart("t_" + it.id, aHeadHtml(it));
+      setPart("m_" + it.id, adMediaHtml(it));
+      setPart("c_" + it.id, "");
+      setPart("x_" + it.id, kTalkHtml(it));
+      setPart("d_" + it.id, "");
+      return;
+    }
     if(isAds()){
       var cd = document.getElementById("k_" + it.id);
       if(cd) cd.className = "card ck" + (collapsed(it) ? " isdone" : "");
@@ -1620,14 +2267,24 @@ function render(force){
       return;
     }
     var card = document.getElementById("k_" + it.id);
-    if(card) card.className = "card ck" + (collapsed(it) ? " isdone" : "");
-    setPart("t_" + it.id, titleC(it));
-    setPart("m_" + it.id, mediaC(it));
-    setPart("c_" + it.id, textC(it));
-    setPart("x_" + it.id, talkC(it));
-    setPart("d_" + it.id, doneC(it));
+    if(card) card.className = "card ck kig" + (kVisible(it) ? "" : " khide");
+    setPart("t_" + it.id, kHeadHtml(it));
+    setPart("m_" + it.id, kMediaHtml(it));
+    setPart("c_" + it.id, kTextHtml(it));
+    setPart("x_" + it.id, kTalkHtml(it));
+    setPart("d_" + it.id, "");
   });
   setPart("p_end", endHtml(items));
+  if(isKV()){
+    if(isKonten()) setPart("p_grid", kGridHtml(items));
+    if(!kActive || !itemById(kActive)) kActive = (kItems()[0] || {}).id || "";
+    setPart("p_bar", kBarHtml(items));
+    var shh = kSum && isAdsP() ? sumSheetHtml() : kSheetHtml();
+    setPart("p_sheet", shh);
+    try{ document.body.style.overflow = shh ? "hidden" : ""; }catch(e){}
+    if(!kScrollBound){ kScrollBound = true; var kq = false;
+      window.addEventListener("scroll", function(){ if(kq) return; kq = true; requestAnimationFrame(function(){ kq = false; kTrack(); }); }, { passive: true }); }
+  }
 }
 function cardShell(it){
   var id = esc(it.id);
@@ -1807,6 +2464,7 @@ function cPicsHtml(c){
 }
 function commentHtml(c, withSlide, it){
   return (withSlide && c.slide ? '<span class="sl">' + esc(partName(it, c.slide)) + '</span>' : '') +
+    (!isWeb() && typeof c.x === "number" ? '<span class="pin2">' + (isKV() ? kIco("pin") + ' ' : '📍 ') + 'dengan titik di gambar</span><br>' : '') +
     '<b>' + esc(c.picName || "") + '</b><span style="white-space:pre-line">' + linkify(c.text) + '</span>' + cPicsHtml(c) +
     '<time>' + esc(fmtWhen(c.at)) + (c.edited ? ", diubah" : "") + '</time>';
 }
@@ -1851,9 +2509,9 @@ function sayHtml(it, placeholder, chips){
     (hasLink ? '<div class="alink"><textarea rows="1" data-i="plink" data-id="' + id + '" placeholder="Tempel link referensi, mis. https://www.instagram.com/p/…">' + esc(plink[it.id] || "") + '</textarea>' +
       '<button data-a="unlink" data-id="' + id + '" aria-label="Hapus link">×</button></div>' +
       ((plink[it.id] || "").trim() && !safeUrl(plink[it.id]) ? '<div class="aerr">Link harus diawali https://</div>' : '') : '') +
-    '<div class="abtn">' + (pics.length < MAX_PICS ? '<label class="ab">📷 Screenshot (' + pics.length + '/' + MAX_PICS + ')' +
+    '<div class="abtn">' + (pics.length < MAX_PICS ? '<label class="ab">' + (isKV() ? kIco("cam") : '📷') + ' Screenshot (' + pics.length + '/' + MAX_PICS + ')' +
       '<input type="file" accept="image/*" multiple data-i="pic" data-id="' + id + '"></label>' : '<span class="ab off">📷 Maks ' + MAX_PICS + ' screenshot</span>') +
-    (hasLink ? '' : '<button class="ab" data-a="addlink" data-id="' + id + '">🔗 Link referensi</button>') + '</div>';
+    (hasLink ? '' : '<button class="ab" data-a="addlink" data-id="' + id + '">' + (isKV() ? kIco("lnk") : '🔗') + ' Link referensi</button>') + '</div>';
   return '<div class="say">' + (chips || '') +
     '<div class="box"><textarea id="ta_' + id + '" rows="2" maxlength="' + MAX_TEXT + '" data-i="draft" data-id="' + id +
     '" placeholder="' + esc(placeholder) + '">' + esc(draft) + '</textarea>' + att +
@@ -1944,7 +2602,7 @@ function coverHtml(){
     (logo ? '<img class="cl" src="' + logo + '" alt="' + esc(doc.client || "") + '">'
           : '<div class="cname">' + esc(doc.client || "") + '</div>') +
     '<img class="ub" src="' + UBAH_LOGO + '" alt="UBAHdigital"></div>';
-  var title = '<h1>' + esc(doc.period || doc.client || "") + '</h1>';
+  var title = '<h1>' + (isKV() ? kTitle(doc.period || doc.client || "") : esc(doc.period || doc.client || "")) + '</h1>';
   // Tiap jenis halaman punya sampul sendiri (19 Nov), supaya klien langsung tahu
   // sedang membuka preview konten, preview iklan, atau penggantian iklan.
   if(isProof()) return proofCoverHtml(logos, title, light, dk);
@@ -1968,12 +2626,21 @@ function coverHtml(){
       '<div class="per">' + pg.length + ' halaman · ' + (hasDk && hasHp ? "Desktop & HP" : hasHp ? "HP" : "Desktop") +
       (doc.greeting ? '<br>' + esc(doc.greeting) : '') + '</div></div></div>';
   }
+  // Sampul yang diatur tim (18 Des): warna, atau gambar 4:3 dari desainer. Tanpa pengaturan
+  // tetap seperti sebelumnya (foto konten pertama, atau warna brand).
+  var cv = doc.cover || {}, cImg = cv.mode === "image" ? safeImg(cv.img) : "", cCol = /^#[0-9A-Fa-f]{6}$/.test(cv.color || "") ? cv.color : "";
+  if(cImg || (cv.mode === "color" && cCol)){
+    var dark = cv.tone === "dark";
+    return '<div class="cov ph kc' + (dark ? " kdark" : "") + (cImg ? "" : " kcol") + '" style="' + (cImg ? 'background-image:url(' + cImg + ')' : 'background:' + cCol) + '">' + logos +
+      '<div class="tx"><div class="k">Preview konten · ' + n + " " + unit + '</div>' + title + '</div></div>';
+  }
   var photo = coverPhoto();
   // Dengan foto: latar foto + gradasi gelap, semua tulisan putih (logo gelap dibuat putih).
   var cls = photo ? " ph" + (light ? " dl" : "") : (light ? " light" : "") + (dk ? " dk" : "");
   return '<div class="cov' + cls + '"' + (photo ? ' style="background-image:url(' + photo + ')"' : '') + '>' + logos +
-    '<div class="tx"><div class="k">Preview konten</div>' + title +
-    '<div class="per">' + n + " " + unit + (until ? " · " + esc(until) : "") + '</div></div></div>';
+    (isKV() ? '<div class="tx"><div class="k">Preview konten · ' + n + " " + unit + '</div>' + title + '</div></div>'
+    : '<div class="tx"><div class="k">Preview konten</div>' + title +
+    '<div class="per">' + n + " " + unit + (until ? " · " + esc(until) : "") + '</div></div></div>');
 }
 // Ads Preview: latar gelap dengan cahaya warna brand, dan kartu "Bersponsor" dari materi
 // iklan pertama — klien langsung tahu yang dibahas iklan, bukan konten feed.
@@ -1987,10 +2654,13 @@ function adsCoverHtml(logos, title, until, light){
     '<img src="' + esc(photo) + '" alt="">' +
     ((first.headline || first.cta) ? '<div class="f"><em>' + esc(first.headline || "") + '</em>' + (first.cta ? '<span>' + esc(first.cta) + '</span>' : '') + '</div>' : '') +
     '</div>' : '';
+  var obj = String(c.objective || "").replace(/\s*\(.*\)\s*$/, ""), loc = "";
+  (doc.adSets || []).some(function(x){ if(String(x.location || "").trim()){ loc = String(x.location).trim(); return true; } return false; });
+  var line = [obj, items.length + " iklan" + (sets > 1 ? " · " + sets + " target" : ""), loc].filter(Boolean).join(" · ");
   return '<div class="cov ad' + (light ? " dl" : "") + (photo ? "" : " nocard") + '">' + logos + card +
     '<div class="tx"><div class="k">Ads preview</div>' + title +
-    '<div class="per"><b>' + items.length + ' iklan</b>' + (sets > 1 ? ' · ' + sets + ' target' : '') +
-    (run || until ? '<br>' + esc([run, until].filter(Boolean).join(" · ")) : '') + '</div></div></div>';
+    (run || until ? '<div class="per">' + esc([run, until].filter(Boolean).join(" · ")) + '</div>' : '') +
+    '<button class="asum" data-a="adsum">' + esc(line) + ' ›</button></div></div>';
 }
 // Ads Swap: iklan lama (abu-abu, dicoret) → iklan pengganti.
 function swapCoverHtml(logos, title, until, light, dk){
@@ -2064,17 +2734,21 @@ function headC(items){
     var pct = n ? Math.round(approved / n * 100) : 0;
     h += '<div class="pbar"><div class="pin"><div class="trk"><i style="width:' + pct + '%"></i></div>' +
       '<span class="n"><b>' + approved + ' dari ' + n + '</b> disetujui' + (isSwap() && commented ? ' · ' + commented + ' dikomentari' : '') + '</span>' +
-      (n > 1 ? '<button class="jump" data-a="jump">Lompat ▾</button>' : '') + '</div></div>';
+      (n > 1 ? '<button class="jump" data-a="jump">' + (isKV() ? 'Daftar ↓' : 'Lompat ▾') + '</button>' : '') + '</div></div>';
   }
-  var dlt = dlText(items);
+  var dlt = isKV() ? "" : dlText(items), dx = isKV() ? dlInfo(items) : null;
+  if(dx) h += '<div class="kdl' + (dx.late ? " late" : "") + '">' + (dx.late ? 'Mohon tanggapi <b>hari ini</b>' : 'Tanggapi sebelum <b>' + esc(hariTgl(dx.dl)) + '</b>') +
+    ' · ' + (isAds() ? 'mulai tayang ' : 'tayang ') + esc(fmtShort(dx.post)) + '</div>';
   if(dlt) h += '<div class="banner dl">' + dlt + '</div>';
-  if(isOpen() && myName && !isSwap() && !isWeb()){
+  if(isOpen() && myName && !isSwap() && !isWeb() && !isKV()){
     h += '<div class="me2">Menanggapi sebagai <b>' + esc(myName) + '</b><button data-a="rename">ganti</button></div>';
   }
   if(isOpen() && fresh.length){
-    h += '<button class="notice" data-a="goto" data-id="' + esc(fresh[0].id) + '"><b>' + fresh.length +
+    h += '<button class="notice" data-a="' + (isKonten() ? "kopen" : "goto") + '" data-id="' + esc(fresh[0].id) + '"><b>' + fresh.length +
       (isAds() ? ' iklan' : isCompro() ? ' slide' : isWeb() ? ' halaman/versi' : ' konten') + ' sudah direvisi</b> dan menunggu tanggapan Anda. <u>Lihat</u></button>';
   }
+  if(isKonten() && n) h += kHeadExtra(items);
+  if(isAdsP() && n) h += aHeadExtra(items);
   return h;
 }
 
@@ -2096,6 +2770,7 @@ function reelsParts(it){
 function partName(it, n){
   n = Number(n) || 0;
   if(!n) return "";
+  if(it && !isAds() && /stor/i.test(it.format || "") && !safeId(it.videoId)) return "Frame " + n;
   if(it && !isAds() && (safeId(it.videoId) || /reel|video/i.test(it.format || ""))) return n === 1 ? "Cover" : n === 2 ? "Video" : "Slide " + n;
   return "Slide " + n;
 }
@@ -2665,19 +3340,29 @@ function adMediaHtml(it){
   var boost = it.adSource === "boost", vid = safeId(it.videoId);
   var sid = setIdOf(it), s = null;
   (doc.adSets || []).forEach(function(x){ if(x.id === sid) s = x; });
-  var story = wantsStory(s) && view[sid] === "story";
+  var story = wantsStory(s) && view[sid] === "story", place = "feed", tog = "";
+  if(isAdsP()){
+    var pls = aPlaces(it); place = pls.indexOf(aPlace[it.id]) >= 0 ? aPlace[it.id] : "feed"; story = place !== "feed";
+    if(pls.length > 1){
+      var lb = { feed: "Feed", story: "Story", reels: "Reels" };
+      tog = '<div class="ptog">' + pls.map(function(k){ return '<button class="' + (place === k ? "on" : "") + '" data-a="aplace" data-id="' + esc(it.id) + '" data-n="' + k + '">' + lb[k] + '</button>'; }).join("") + '</div>';
+    }
+    akun = igHandle();
+  }
   var poster = imgs[0] || "";
   var text = String(it.caption || ""), h = whyRecHtml(it);
 
+  h += tog;
   if(story){
-    h += '<div class="mstory">' + (poster && !playing[it.id] ? '<div class="bg" style="background-image:url(' + poster + ')"></div>' : '') +
+    h += '<div class="mstory' + (place === "reels" ? " rl" : "") + '">' + (poster && !playing[it.id] ? '<div class="bg" style="background-image:url(' + poster + ')"></div>' : '') +
+      (isAdsP() && !playing[it.id] ? '<div class="sz t"></div><div class="sz b"></div><span class="szl">area di luar arsiran aman</span>' : '') +
       (vid ? adVideo(it, poster) : poster ? '<img src="' + esc(poster) + '" alt="">' : '<span class="mempty" style="color:#bbb">Gambar materi belum diunggah</span>') +
       '<div class="top"><span class="av">' + esc(akun.slice(0,1).toUpperCase() || "?") + '</span><span><b>' + esc(akun) + '</b><i>Bersponsor</i></span></div>' +
       (playing[it.id] ? '' : '<div class="bot">' + (text ? '<p>' + esc(text) + '</p>' : '') + (it.cta ? '<span>' + esc(it.cta) + '</span>' : '') + '</div>') +
       '</div><div class="storynote">Kalau tidak ada materi khusus Story, Meta menampilkan materi feed seperti ini.</div>';
   } else {
-    var long = text.length > 125 && !expanded[it.id];
-    h += '<div class="mock"><div class="adhd"><div class="av">' + esc(akun.slice(0,1).toUpperCase() || "?") + '</div>' +
+    var long = text.length > 125 && !expanded[it.id] && !isAdsP();
+    h += '<div class="mock"><div class="adhd">' + (isAdsP() ? kAvatar() : '<div class="av">' + esc(akun.slice(0,1).toUpperCase() || "?") + '</div>') +
       '<div class="who"><b>' + esc(akun) + '</b><i>' + (boost ? "Post yang dinaikkan · Bersponsor" : "Bersponsor") + '</i></div></div>';
     if(text){
       h += '<div class="adtext">' + esc(long ? text.slice(0, 125).replace(/\s+\S*$/, "") : text) +
@@ -2707,7 +3392,7 @@ function adMediaHtml(it){
     h = '<div class="boost">📌 <span>Postingan yang sudah tayang di Instagram, <b>dinaikkan jadi iklan</b>.' +
       (link ? ' <a href="' + esc(link) + '" target="_blank" rel="noopener noreferrer">Lihat postingan</a>' : '') + '</span></div>' + h;
   } else if(link){
-    h += '<a class="ofile" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer"><span class="ic">📁</span>' +
+    h += '<a class="ofile" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer"><span class="ic">' + (isAdsP() ? kIco("dir") : '📁') + '</span>' +
       '<span class="x"><b>' + (vid ? "Tonton video asli" : "Lihat file asli") + '</b>Resolusi penuh di Google Drive.</span><span class="go">Buka ↗</span></a>';
   }
   return h;
@@ -3098,14 +3783,14 @@ function endHtml(items){
   });
   var h = '<div class="end">';
   // Ads Swap (9 Des): kotak status dihapus, isinya sama dengan bar di atas.
-  if(!isSwap()){
+  if(!isSwap() && !isKV()){
     h += '<h2>' + (isAds() ? "Status persetujuan Anda" : "Ringkasan") + '</h2><div class="sum"><div class="a"><b>' + a + '</b><span>disetujui</span></div>';
     if(n) h += '<div class="n"><b>' + n + '</b><span>versi baru, menunggu Anda</span></div>';
     if(s) h += '<div><b>' + s + '</b><span>sedang direvisi tim</span></div>';
     h += '<div><b>' + w + '</b><span>belum ditanggapi</span></div></div>';
   }
   // Ads Preview / Ads Swap: kalimat penutup dihapus atas masukan tim Operations (19 Nov).
-  if(isOpen() && !isAds()){
+  if(isOpen() && !isAds() && !isKV()){
     h += '<p>Yang sudah disetujui langsung kami jadwalkan. Kalau masih ada yang perlu diubah, tulis di bawah kontennya dan versi barunya akan muncul di halaman ini juga, lewat link yang sama.</p>';
   }
   var dlt = dlText(items);
@@ -3113,6 +3798,7 @@ function endHtml(items){
   if(isSwap() && isOpen() && myName){
     h += '<div class="me2 sw-me">Menanggapi sebagai <b>' + esc(myName) + '</b><button data-a="rename">ganti</button></div>';
   }
+  if(isKV()) return '<div class="end"><div class="fine">Dibuat UBAH Digital untuk ' + esc(doc.client || "") + '</div></div>';
   h += '<div class="fine">Halaman ini dibuat UBAH Digital untuk ' + esc(doc.client || "") +
     '. Semua tanggapan tercatat dan langsung sampai ke tim.<span class="noprint"><br><br>' +
     'Kalau dibuka dari iPhone, matikan mode True Tone supaya warna gambar terlihat sebagaimana aslinya.</span></div></div>';
@@ -3436,11 +4122,11 @@ function onInput(e){
     var c = document.getElementById("cn_" + id); if(c) c.textContent = t.value.length > 400 ? t.value.length + "/" + MAX_TEXT : "";
     // html di cache sengaja dibuang: isi kotak sudah berubah di layar, jadi perbandingan
     // dengan html lama tidak lagi sah untuk bagian ini.
-    delete cache["x_" + id];
+    delete cache["x_" + id]; delete cache.p_sheet;
     if(/^set_/.test(id)) delete cache["gf_" + id.slice(4)];
   } else if(kind === "plink"){
     var pid = t.getAttribute("data-id");
-    plink[pid] = t.value;
+    plink[pid] = t.value; delete cache.p_sheet;
     var pb = document.getElementById("sd_" + pid); if(pb) pb.className = "send" + (sayLive(pid) ? " live" : "");
     delete cache["x_" + pid];
     if(/^set_/.test(pid)) delete cache["gf_" + pid.slice(4)];
@@ -3482,7 +4168,7 @@ function shrinkPic(file){
     fr.readAsDataURL(file);
   });
 }
-function dropSayCache(id){ delete cache["x_" + id]; if(/^set_/.test(id)) delete cache["gf_" + id.slice(4)]; }
+function dropSayCache(id){ delete cache["x_" + id]; delete cache.p_sheet; if(/^set_/.test(id)) delete cache["gf_" + id.slice(4)]; }
 function onChange(e){
   var t = e.target;
   if(!t || t.getAttribute("data-i") !== "pic") return;
