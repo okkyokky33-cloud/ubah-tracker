@@ -1395,6 +1395,69 @@ body:has(.kv){background:#fff}
 .swv .pbar .pin .trk{position:static !important;height:1px !important}
 .swv .state b{color:var(--ink)}
 .swv .state,.swv .state button{font-size:12px}
+
+/* ===== Laptop (18 Des): pola halaman produk — gambar kiri, info + tombol kanan; komentar jadi panel kanan ===== */
+@media (min-width:1000px){
+  body:has(.wrap.cm.kv){background:#fff}
+  .wrap.cm.kv{max-width:1180px !important;--pad:40px}
+  /* sampul: pita tipis + judul serif */
+  .wrap.cm.kv .cov:not(.ad){min-height:0 !important;padding-top:0 !important;padding-bottom:28px !important}
+  .wrap.cm.kv .cov:not(.ad) .tx{margin-top:56px}
+  .wrap.cm.kv .cov h1{font-size:48px}
+  .wrap.cm.kv .cov.ad{min-height:340px !important}
+  .wrap.cm.kv .cov.ad .adc{right:calc(var(--pad) + 40px)}
+  /* kartu konten */
+  .wrap.cm.kv .card.ck{margin:0 !important}
+  .wrap.cm.kv .ck .cin{display:grid !important;grid-template-columns:minmax(0,1fr) 360px;grid-template-rows:auto auto 1fr;column-gap:64px;padding:40px var(--pad) 44px !important;align-items:start}
+  .wrap.cm.kv .ck .chd{grid-column:2;grid-row:1;padding:0 !important}
+  .wrap.cm.kv .ck .cmed{grid-column:1;grid-row:1 / span 3;display:flex;flex-direction:column;align-items:center}
+  .wrap.cm.kv .ck .cmed > *{width:100%;max-width:600px}
+  .wrap.cm.kv .ck .cmed > .igs,.wrap.cm.kv .ck .cmed > .igr,.wrap.cm.kv .ck .cmed > .mock.st,.wrap.cm.kv .ck .cmed > .mock.rl{max-width:380px}
+  .wrap.cm.kv .ck .ctx{grid-column:2;grid-row:2}
+  .wrap.cm.kv .ck .ctx > *,.wrap.cm.kv .ck .chd > *{margin-left:0 !important;margin-right:0 !important;padding-left:0 !important;padding-right:0 !important}
+  .wrap.cm.kv .ck .kname b{font-size:34px;line-height:1.08}
+  /* bar tombol: menempel di kanan bawah, segaris dengan kolom info */
+  .wrap.cm.kv .kbar{left:auto !important;right:max(var(--pad),calc(50% - 550px)) !important;width:360px !important;bottom:28px;transform:none !important;
+    border:1px solid #0e0e0e;background:#fff;padding:16px 18px !important;box-shadow:0 18px 40px rgba(0,0,0,.08)}
+  .wrap.cm.kv .kbar .in{max-width:none !important}
+  .wrap.cm.kv{padding-bottom:60px !important}
+  /* komentar: panel kanan setinggi layar, gambar tetap terlihat */
+  .wrap.cm.kv .ksh{justify-content:flex-end;align-items:stretch}
+  .wrap.cm.kv .ksh .bg{background:rgba(255,255,255,.12)}
+  .wrap.cm.kv .ksh .in{width:440px;max-width:none !important;max-height:none !important;height:100vh;border-radius:0 !important;
+    margin-right:max(0px,calc(50% - 590px));border-left:1px solid #0e0e0e;box-shadow:-24px 0 60px rgba(0,0,0,.08);padding-top:28px !important}
+  .wrap.cm.kv .ksh .gr{display:none}
+  /* grid profil seperti IG web */
+  .wrap.cm.kv #p_grid{max-width:935px;margin:0 auto}
+  /* ads swap: lama vs pengganti berdampingan, lebih lega */
+  .wrap.cm.kv .swold{display:block !important}
+  .wrap.cm.kv.swv .sw-pair{gap:40px;padding:28px var(--pad) 8px;max-width:900px}
+  .wrap.cm.kv.swv .sw-arr{padding-left:var(--pad) !important}
+  .wrap.cm.kv.swv .ck .cmed > .mock{max-width:420px}
+  .wrap.cm.kv.swv .sp-arr{align-self:center}
+  .wrap.cm.kv.swv .sw-intro p{font-size:26px !important;max-width:820px}
+  /* bukti tayang: screenshot kiri, keterangan kanan */
+  .wrap.cm.kv.pfv .pfk div{padding:22px var(--pad)}
+  .wrap.cm.kv.pfv .pfk b{font-size:44px}
+  .wrap.cm.kv.pfv .pfg2 h2{font-size:40px}
+  .wrap.cm.kv.pfv .pfq,.wrap.cm.kv.pfv .pft2{max-width:720px}
+  .wrap.cm.kv.pfv .pfa{display:grid;grid-template-columns:380px 1fr;grid-template-rows:auto 1fr;column-gap:64px;padding:32px var(--pad) 28px;align-items:start;border-top:1px solid var(--hair)}
+  .wrap.cm.kv.pfv .pfa .im,.wrap.cm.kv.pfv .pfa .nos{grid-column:1;grid-row:1 / span 2;margin:0}
+  .wrap.cm.kv.pfv .pfa .cap{grid-column:2;grid-row:1;padding:0;flex-direction:column;align-items:flex-start;gap:12px}
+  .wrap.cm.kv.pfv .pfa .cap b{font-size:34px}
+  .wrap.cm.kv.pfv .pfa .st{grid-column:2;grid-row:2;padding:12px 0 0;align-self:start}
+  .wrap.cm.kv.pfv .pfa .car img{flex-basis:92%}
+  .wrap.cm.kv .end{padding-left:var(--pad);padding-right:var(--pad)}
+  .wrap.cm.kv.swv .sp-nm{font-size:24px}
+  .wrap.cm.kv.swv .sp-tx,.wrap.cm.kv.swv .sp-mt{font-size:13px}
+}
+/* Tablet tegak (760–999px): tetap satu kolom seperti HP, jangan pakai grid lama */
+@media (min-width:760px) and (max-width:999px){
+  .wrap.cm.kv .ck .cin{display:block !important;padding:0 !important}
+  .wrap.cm.kv .card.ck{margin:0 !important}
+  .wrap.cm.kv .swold{display:block !important}
+  .wrap.cm.kv .cov{padding-left:var(--pad) !important;padding-right:var(--pad) !important}
+}
 </style>
 </head>
 <body>
